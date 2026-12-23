@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -228,6 +227,23 @@
                     </div>
 
                     <div class="md:col-span-2">
+                        <label for="customer-referral-code" class="block text-gray-300 mb-2">
+                            Código de referido (opcional)
+                        </label>
+                        <input
+                            type="text"
+                            id="customer-referral-code"
+                            maxlength="30"
+                            autocomplete="off"
+                            class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600 uppercase"
+                            placeholder="Ej. 1DA1352690"
+                        >
+                        <p class="text-xs text-gray-500 mt-2">
+                            Si otra clienta la refirió, ingresá aquí su código. La nueva clienta recibirá un 10% de descuento en su primera visita.
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-2">
                         <label for="customer-notes" class="block text-gray-300 mb-2">
                             Observaciones
                         </label>
@@ -394,6 +410,7 @@
         const customerForm = document.getElementById('customer-form');
         const customerMessage = document.getElementById('customer-message');
         const saveCustomerButton = document.getElementById('save-customer-button');
+        const customerReferralCode = document.getElementById('customer-referral-code');
 
         const customerSearch = document.getElementById('customer-search');
         const customersList = document.getElementById('customers-list');
@@ -603,48 +620,70 @@
 
             customerMessage.textContent = 'Registrando clienta...';
 
+            // Recopilamos los datos del formulario.
             const customer = {
-                full_name: document.getElementById('customer-name').value.trim(),
-                phone: document.getElementById('customer-phone').value.trim(),
-                email: document.getElementById('customer-email').value.trim() || null,
-                birth_date: document.getElementById('customer-birth').value || null,
-                notes: document.getElementById('customer-notes').value.trim() || null,
-                accepts_reminders: document.getElementById('customer-reminders').checked
+                p_full_name: document.getElementById('customer-name').value.trim(),
+                p_phone: document.getElementById('customer-phone').value.trim(),
+                p_email: document.getElementById('customer-email').value.trim() || null,
+                p_birth_date: document.getElementById('customer-birth').value || null,
+                p_notes: document.getElementById('customer-notes').value.trim() || null,
+                p_accepts_reminders: document.getElementById('customer-reminders').checked,
+                p_referral_code: customerReferralCode.value.trim().toUpperCase() || null
             };
 
             try {
 
-                const { data, error } = await supabase
-                    .from('customers')
-                    .insert(customer)
-                    .select()
-                    .single();
+                // Llamamos a la función segura de Supabase.
+                // Esta registra a la clienta y el referido en una sola operación.
+                const { data, error } = await supabase.rpc(
+                    'register_customer_with_referral',
+                    customer
+                );
 
                 if (error) {
-
-                    console.error(error);
-
+                    console.error('Error registrando clienta:', error);
                     customerMessage.textContent =
                         'No se pudo registrar: ' + error.message;
-
                     return;
                 }
 
-                customerMessage.textContent =
-                    '¡Clienta registrada correctamente!';
+                // Recuperamos el registro completo para mostrar su código QR.
+                const { data: savedCustomer, error: customerError } = await supabase
+                    .from('customers')
+                    .select('*')
+                    .eq('id', data.customer_id)
+                    .single();
+
+                if (customerError) {
+                    console.error('Error consultando la clienta registrada:', customerError);
+                    customerMessage.textContent =
+                        'La clienta se registró, pero no se pudo cargar su QR: ' +
+                        customerError.message;
+                    await loadCustomers();
+                    return;
+                }
+
+                if (data.has_referral) {
+                    customerMessage.textContent =
+                        '¡Clienta registrada! Tiene un 10% de descuento en su primera visita. ' +
+                        'Fue referida por: ' + data.referrer_name + '.';
+                } else {
+                    customerMessage.textContent =
+                        '¡Clienta registrada correctamente!';
+                }
 
                 customerForm.reset();
 
                 await loadCustomers();
 
-                showCustomerQR(data);
+                showCustomerQR(savedCustomer);
 
             } catch (error) {
 
                 console.error(error);
 
                 customerMessage.textContent =
-                    'Ocurrió un error inesperado al registrar.';
+                    'Ocurrió un error inesperado al registrar: ' + error.message;
 
             } finally {
 
