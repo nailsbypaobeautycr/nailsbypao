@@ -5,20 +5,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escáner QR | Nails by Pao</title>
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <style>
-        body { background: #1a1a1a; font-family: Arial, sans-serif; }
-        .panel { background: #262626; border: 1px solid #444; }
-        .accent { color: #e6a8d7; }
-        .btn-primary { background: #e6a8d7; color: #1a1a1a; }
-        .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
-        #reader { width: 100%; overflow: hidden; border-radius: 12px; }
-        #reader video { border-radius: 12px; }
-        .hidden-section { display: none; }
-        input, select { color-scheme: dark; }
+        body {
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+        }
+
+        .panel {
+            background: #262626;
+            border: 1px solid #444;
+        }
+
+        .accent {
+            color: #e6a8d7;
+        }
+
+        .btn-primary {
+            background: #e6a8d7;
+            color: #1a1a1a;
+        }
+
+        .btn-primary:hover {
+            background: #d88bc4;
+        }
+
+        .btn-primary:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        #reader {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        #reader video {
+            border-radius: 12px;
+        }
+
+        .hidden-section {
+            display: none;
+        }
+
+        input, select {
+            color-scheme: dark;
+        }
     </style>
 </head>
+
 <body class="min-h-screen p-4">
+
 <main class="max-w-xl mx-auto">
 
     <header class="text-center py-6">
@@ -27,67 +67,110 @@
     </header>
 
     <!-- AUTENTICACIÓN -->
+
     <section id="login-section" class="panel rounded-2xl p-6">
-        <h2 class="text-xl font-bold text-white mb-5">Acceso administrativo</h2>
+
+        <h2 class="text-xl font-bold text-white mb-5">
+            Acceso administrativo
+        </h2>
 
         <form id="login-form" class="space-y-4">
-            <input type="email" id="email" required
+
+            <input
+                type="email"
+                id="email"
+                required
                 placeholder="Correo electrónico"
                 autocomplete="username"
-                class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600">
+                class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+            >
 
-            <input type="password" id="password" required
+            <input
+                type="password"
+                id="password"
+                required
                 placeholder="Contraseña"
                 autocomplete="current-password"
-                class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600">
+                class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+            >
 
-            <button id="login-button"
-                class="btn-primary w-full p-3 rounded-lg font-bold">
+            <button
+                id="login-button"
+                class="btn-primary w-full p-3 rounded-lg font-bold"
+            >
                 Iniciar sesión
             </button>
 
-            <p id="login-message"
-                class="text-sm text-center text-gray-300" aria-live="polite"></p>
+            <p
+                id="login-message"
+                class="text-sm text-center text-gray-300"
+                aria-live="polite"
+            ></p>
+
         </form>
     </section>
 
+
     <!-- PANEL AUTENTICADO -->
+
     <section id="scanner-section" class="hidden-section">
 
+        <!-- ESCÁNER -->
+
         <div class="panel rounded-2xl p-5 mb-5">
+
             <div class="flex justify-between items-center gap-3 mb-4">
+
                 <div>
-                    <h2 class="text-lg font-bold text-white">Escanear código QR</h2>
+                    <h2 class="text-lg font-bold text-white">
+                        Escanear código QR
+                    </h2>
+
                     <p class="text-gray-400 text-sm">
                         Colocá el QR frente a la cámara.
                     </p>
                 </div>
 
-                <button id="logout-button" class="text-sm text-pink-300">
+                <button
+                    id="logout-button"
+                    class="text-sm text-pink-300"
+                >
                     Salir
                 </button>
+
             </div>
 
             <div id="reader"></div>
 
-            <button id="start-camera"
-                class="btn-primary w-full p-3 rounded-lg font-bold mt-4">
+            <button
+                id="start-camera"
+                class="btn-primary w-full p-3 rounded-lg font-bold mt-4"
+            >
                 Activar cámara
             </button>
 
-            <button id="stop-camera"
-                class="hidden-section w-full p-3 rounded-lg border border-gray-600 text-gray-300 mt-3">
+            <button
+                id="stop-camera"
+                class="hidden-section w-full p-3 rounded-lg border border-gray-600 text-gray-300 mt-3"
+            >
                 Detener cámara
             </button>
 
-            <p id="scanner-message"
-                class="text-center text-sm text-gray-400 mt-4" aria-live="polite">
+            <p
+                id="scanner-message"
+                class="text-center text-sm text-gray-400 mt-4"
+                aria-live="polite"
+            >
                 La cámara está apagada.
             </p>
+
         </div>
 
+
         <!-- BÚSQUEDA MANUAL -->
+
         <div class="panel rounded-2xl p-5 mb-5">
+
             <h2 class="text-lg font-bold text-white mb-3">
                 Buscar clienta manualmente
             </h2>
@@ -97,32 +180,48 @@
             </p>
 
             <form id="search-form" class="space-y-3">
-                <input type="search" id="search-input"
+
+                <input
+                    type="search"
+                    id="search-input"
                     placeholder="Nombre o número de teléfono"
                     autocomplete="off"
-                    class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600">
+                    class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                >
 
-                <button id="search-button"
-                    class="w-full p-3 rounded-lg border border-pink-300 text-white font-bold">
+                <button
+                    id="search-button"
+                    class="w-full p-3 rounded-lg border border-pink-300 text-white font-bold"
+                >
                     Buscar clienta
                 </button>
+
             </form>
 
-            <p id="search-message"
-                class="text-sm text-gray-400 mt-3" aria-live="polite"></p>
+            <p
+                id="search-message"
+                class="text-sm text-gray-400 mt-3"
+                aria-live="polite"
+            ></p>
 
             <div id="search-results" class="space-y-2 mt-3"></div>
+
         </div>
 
+
         <!-- FICHA DE CLIENTA -->
-        <div id="customer-section"
-            class="hidden-section panel rounded-2xl p-5 mb-5">
+
+        <div
+            id="customer-section"
+            class="hidden-section panel rounded-2xl p-5 mb-5"
+        >
 
             <h2 class="text-xl font-bold accent mb-5">
                 Ficha de la clienta
             </h2>
 
             <div class="space-y-3">
+
                 <div>
                     <p class="text-gray-500 text-xs">Nombre completo</p>
                     <p id="customer-name" class="text-white font-semibold"></p>
@@ -142,10 +241,14 @@
                     <p class="text-gray-500 text-xs">Código de referido</p>
                     <p id="customer-referral" class="text-pink-300"></p>
                 </div>
+
             </div>
 
+
             <!-- TARJETA DE FIDELIZACIÓN -->
+
             <div class="border-t border-gray-700 mt-5 pt-5">
+
                 <h3 class="text-white font-semibold mb-3">
                     Tarjeta de fidelización
                 </h3>
@@ -157,9 +260,32 @@
                 <p id="reward-message" class="text-sm text-gray-400 mt-2">
                     Consultando tarjeta...
                 </p>
+
             </div>
 
+
+            <!-- ESTADO DEL REFERIDO -->
+
+            <div class="border-t border-gray-700 mt-5 pt-5">
+
+                <h3 class="text-white font-semibold mb-3">
+                    Programa de referidos
+                </h3>
+
+                <div
+                    id="referral-status"
+                    class="rounded-xl bg-gray-800 border border-gray-700 p-4"
+                >
+                    <p class="text-sm text-gray-400">
+                        Consultando beneficio...
+                    </p>
+                </div>
+
+            </div>
+
+
             <!-- REGISTRO DE VISITA -->
+
             <div class="border-t border-gray-700 mt-6 pt-5">
 
                 <h3 class="text-xl font-bold accent mb-2">
@@ -168,95 +294,171 @@
 
                 <p class="text-sm text-gray-400 mb-4">
                     Completá estos datos únicamente cuando el servicio haya
-                    terminado y esté pagado. Al confirmar, se registrará
-                    la visita y se procesará el sello.
+                    terminado y esté pagado.
                 </p>
 
                 <form id="visit-form" class="space-y-4">
 
                     <div>
-                        <label for="service-name"
-                            class="block text-sm text-gray-300 mb-2">
+
+                        <label
+                            for="service-name"
+                            class="block text-sm text-gray-300 mb-2"
+                        >
                             Servicio realizado
                         </label>
 
-                        <input id="service-name" type="text" required
+                        <input
+                            id="service-name"
+                            type="text"
+                            required
                             maxlength="120"
                             placeholder="Ej. Manicura semipermanente"
-                            class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600">
+                            class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                        >
+
                     </div>
+
 
                     <div>
-                        <label for="service-price"
-                            class="block text-sm text-gray-300 mb-2">
-                            Precio cobrado (₡)
+
+                        <label
+                            for="service-price"
+                            class="block text-sm text-gray-300 mb-2"
+                        >
+                            Precio del servicio antes del descuento (₡)
                         </label>
 
-                        <input id="service-price" type="number" required
-                            min="0" step="1" inputmode="numeric"
+                        <input
+                            id="service-price"
+                            type="number"
+                            required
+                            min="0"
+                            step="1"
+                            inputmode="numeric"
                             placeholder="Ej. 12000"
-                            class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600">
+                            class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                        >
+
                     </div>
 
+
+                    <!-- RESUMEN DEL COBRO -->
+
+                    <div class="rounded-xl bg-gray-800 border border-gray-700 p-4">
+
+                        <p class="text-sm text-gray-400 mb-3">
+                            Resumen del cobro
+                        </p>
+
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-300">Precio original</span>
+                            <span id="original-price" class="text-white">₡0</span>
+                        </div>
+
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-gray-300">
+                                Descuento por referido
+                            </span>
+                            <span id="discount-amount" class="text-pink-300">
+                                ₡0
+                            </span>
+                        </div>
+
+                        <div class="border-t border-gray-600 pt-3 mt-3 flex justify-between items-center">
+
+                            <span class="font-bold text-white">
+                                Total a cobrar
+                            </span>
+
+                            <span
+                                id="final-price"
+                                class="text-2xl font-bold accent"
+                            >
+                                ₡0
+                            </span>
+
+                        </div>
+
+                        <p
+                            id="discount-note"
+                            class="text-xs text-gray-500 mt-3"
+                        >
+                            No hay descuento de referido pendiente.
+                        </p>
+
+                    </div>
+
+
                     <label class="flex items-start gap-3 text-sm text-gray-300">
-                        <input id="is-maintenance" type="checkbox"
-                            class="mt-1 h-4 w-4 accent-pink-300">
+
+                        <input
+                            id="is-maintenance"
+                            type="checkbox"
+                            class="mt-1 h-4 w-4 accent-pink-300"
+                        >
 
                         <span>
                             Este servicio corresponde a un mantenimiento de uñas.
+
                             <span class="block text-xs text-gray-500 mt-1">
                                 Marcá esta opción solamente cuando sea mantenimiento.
                             </span>
                         </span>
+
                     </label>
 
-                    <button id="complete-visit-button"
-                        class="btn-primary w-full p-3 rounded-lg font-bold">
+
+                    <button
+                        id="complete-visit-button"
+                        class="btn-primary w-full p-3 rounded-lg font-bold"
+                    >
                         Confirmar servicio pagado y agregar sello
                     </button>
 
-                    <p id="visit-message"
+                    <p
+                        id="visit-message"
                         class="text-sm text-center text-gray-300"
-                        aria-live="polite"></p>
+                        aria-live="polite"
+                    ></p>
+
                 </form>
 
-                <div id="retry-section"
-                    class="hidden-section mt-4 rounded-lg border border-yellow-700 p-3">
-
-                    <p class="text-sm text-yellow-200 mb-3">
-                        La visita se guardó, pero no se pudo terminar de
-                        procesar el sello. Podés reintentar sin crear otra visita.
-                    </p>
-
-                    <button id="retry-process-button"
-                        class="w-full p-3 rounded-lg border border-yellow-600 text-yellow-100 font-semibold">
-                        Reintentar procesamiento del sello
-                    </button>
-                </div>
             </div>
+
 
             <p class="text-xs text-gray-500 mt-5">
                 El QR solamente identifica a la clienta. Los sellos se agregan
                 al confirmar un servicio terminado y pagado.
             </p>
 
-            <button id="scan-again"
-                class="btn-primary w-full p-3 rounded-lg font-bold mt-5">
+
+            <button
+                id="scan-again"
+                class="btn-primary w-full p-3 rounded-lg font-bold mt-5"
+            >
                 Escanear otra clienta
             </button>
+
         </div>
+
     </section>
+
 
     <footer class="text-center text-gray-600 text-xs py-8">
         Nails by Pao © 2026
     </footer>
+
 </main>
 
+
 <script src="https://unpkg.com/html5-qrcode"></script>
+
 
 <script type="module">
 
     // 1. CONEXIÓN CON SUPABASE
+
     import { createClient } from
         'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -273,6 +475,7 @@
 
 
     // 2. ELEMENTOS DE LA PÁGINA
+
     const loginSection = document.getElementById('login-section');
     const scannerSection = document.getElementById('scanner-section');
     const customerSection = document.getElementById('customer-section');
@@ -297,27 +500,46 @@
     const visitMessage = document.getElementById('visit-message');
     const completeVisitButton = document.getElementById('complete-visit-button');
 
-    const retrySection = document.getElementById('retry-section');
-    const retryProcessButton = document.getElementById('retry-process-button');
+    const servicePriceInput = document.getElementById('service-price');
 
 
     // 3. VARIABLES DE CONTROL
+
     let scanner = null;
     let cameraActive = false;
     let processingQR = false;
 
     let currentCustomer = null;
-    let appointmentPendingProcessing = null;
+
+    // Indica si la clienta tiene derecho al 10%.
+    let referralEligible = false;
 
 
-    // 4. MOSTRAR PANEL
-    function showScanner() {
-        loginSection.classList.add('hidden-section');
-        scannerSection.classList.remove('hidden-section');
+    // 4. FORMATO DE MONEDA
+
+    function formatMoney(value) {
+
+        return new Intl.NumberFormat('es-CR', {
+            style: 'currency',
+            currency: 'CRC',
+            maximumFractionDigits: 0
+        }).format(value || 0);
+
     }
 
 
-    // 5. VERIFICAR ADMINISTRADOR
+    // 5. MOSTRAR PANEL
+
+    function showScanner() {
+
+        loginSection.classList.add('hidden-section');
+        scannerSection.classList.remove('hidden-section');
+
+    }
+
+
+    // 6. VERIFICAR ADMINISTRADOR
+
     async function verifyAdmin() {
 
         const { data, error } =
@@ -337,11 +559,14 @@
         }
 
         showScanner();
+
         return true;
+
     }
 
 
-    // 6. INICIAR SESIÓN
+    // 7. INICIAR SESIÓN
+
     loginForm.addEventListener('submit', async (event) => {
 
         event.preventDefault();
@@ -362,8 +587,10 @@
                 });
 
             if (error) {
+
                 loginMessage.textContent = 'Error: ' + error.message;
                 return;
+
             }
 
             await verifyAdmin();
@@ -371,6 +598,7 @@
         } catch (error) {
 
             console.error(error);
+
             loginMessage.textContent =
                 'Error al conectar con Supabase.';
 
@@ -383,7 +611,8 @@
     });
 
 
-    // 7. ACTIVAR CÁMARA
+    // 8. ACTIVAR CÁMARA
+
     startCameraButton.addEventListener('click', async () => {
 
         if (typeof Html5Qrcode === 'undefined') {
@@ -392,6 +621,7 @@
                 'No se pudo cargar el lector QR. Revisá tu conexión.';
 
             return;
+
         }
 
         startCameraButton.disabled = true;
@@ -406,7 +636,9 @@
             }
 
             await scanner.start(
+
                 { facingMode: 'environment' },
+
                 {
                     fps: 10,
                     qrbox: {
@@ -414,8 +646,11 @@
                         height: 240
                     }
                 },
+
                 handleQR,
+
                 () => {}
+
             );
 
             cameraActive = true;
@@ -442,12 +677,14 @@
     });
 
 
-    // 8. DETENER CÁMARA
+    // 9. DETENER CÁMARA
+
     async function stopScanner() {
 
         if (scanner && cameraActive) {
 
             await scanner.stop();
+
             cameraActive = false;
 
         }
@@ -460,7 +697,8 @@
     stopCameraButton.addEventListener('click', stopScanner);
 
 
-    // 9. PROCESAR QR
+    // 10. PROCESAR QR
+
     async function handleQR(decodedText) {
 
         if (processingQR) return;
@@ -496,8 +734,8 @@
                 scannerMessage.textContent =
                     'No encontramos una clienta con ese código QR.';
 
-                processingQR = false;
                 return;
+
             }
 
             await selectCustomer(data);
@@ -510,16 +748,19 @@
             console.error(error);
 
             scannerMessage.textContent =
-                'Ocurrió un error al consultar la clienta.';
+                'Ocurrió un error al consultar la clienta: ' + error.message;
+
+        } finally {
+
+            processingQR = false;
 
         }
-
-        processingQR = false;
 
     }
 
 
-    // 10. BÚSQUEDA MANUAL POR NOMBRE O TELÉFONO
+    // 11. BÚSQUEDA MANUAL
+
     searchForm.addEventListener('submit', async (event) => {
 
         event.preventDefault();
@@ -527,18 +768,21 @@
         const term = searchInput.value.trim();
 
         if (term.length < 2) {
+
             searchMessage.textContent =
                 'Ingresá al menos dos caracteres para buscar.';
+
             return;
+
         }
 
         searchButton.disabled = true;
+
         searchMessage.textContent = 'Buscando clientas...';
         searchResults.innerHTML = '';
 
         try {
 
-            // Evitamos caracteres especiales en la búsqueda
             const safeTerm = term.replace(/[,%()]/g, '');
 
             const { data, error } = await supabase
@@ -560,9 +804,12 @@
             if (error) throw error;
 
             if (!data || data.length === 0) {
+
                 searchMessage.textContent =
                     'No encontramos clientas con esos datos.';
+
                 return;
+
             }
 
             searchMessage.textContent =
@@ -573,13 +820,16 @@
                 const button = document.createElement('button');
 
                 button.type = 'button';
+
                 button.className =
                     'w-full text-left p-3 rounded-lg bg-gray-800 border border-gray-700 hover:border-pink-300 text-white';
 
                 const name = document.createElement('strong');
+
                 name.textContent = customer.full_name;
 
                 const phone = document.createElement('span');
+
                 phone.className = 'block text-sm text-gray-400';
                 phone.textContent = customer.phone;
 
@@ -603,7 +853,7 @@
                         console.error(error);
 
                         searchMessage.textContent =
-                            'No se pudo consultar la tarjeta.';
+                            'No se pudo consultar la tarjeta: ' + error.message;
 
                     }
 
@@ -629,7 +879,8 @@
     });
 
 
-    // 11. CONSULTAR TARJETA DE FIDELIZACIÓN
+    // 12. CONSULTAR TARJETA DE FIDELIZACIÓN
+
     async function refreshLoyaltyCard(customerId) {
 
         const { data: card, error } = await supabase
@@ -653,15 +904,168 @@
     }
 
 
-    // 12. SELECCIONAR Y MOSTRAR CLIENTA
+    // 13. CONSULTAR BENEFICIO DE REFERIDO
+
+    async function refreshReferralStatus(customerId) {
+
+        referralEligible = false;
+
+        const referralBox = document.getElementById('referral-status');
+
+        referralBox.innerHTML = `
+            <p class="text-sm text-gray-400">
+                Consultando beneficio...
+            </p>
+        `;
+
+        // Buscar un referido pendiente para esta clienta.
+
+        const { data: referral, error: referralError } = await supabase
+            .from('referrals')
+            .select('id, referrer_id, discount_percent')
+            .eq('referred_id', customerId)
+            .eq('status', 'pending')
+            .maybeSingle();
+
+        if (referralError) throw referralError;
+
+        if (!referral) {
+
+            referralBox.innerHTML = `
+                <p class="text-sm text-gray-300">
+                    Esta clienta no tiene un descuento de referido pendiente.
+                </p>
+            `;
+
+            updatePricePreview();
+
+            return;
+
+        }
+
+        // Verificar que no tenga visitas completadas anteriores.
+
+        const { data: previousVisit, error: visitError } = await supabase
+            .from('appointments')
+            .select('id')
+            .eq('customer_id', customerId)
+            .eq('status', 'completed')
+            .limit(1)
+            .maybeSingle();
+
+        if (visitError) throw visitError;
+
+        if (previousVisit) {
+
+            referralBox.innerHTML = `
+                <p class="text-sm text-gray-300">
+                    El beneficio de referido ya no está disponible porque
+                    esta clienta tiene una visita completada.
+                </p>
+            `;
+
+            updatePricePreview();
+
+            return;
+
+        }
+
+        // Consultar el nombre de la persona que la refirió.
+
+        const { data: referrer, error: referrerError } = await supabase
+            .from('customers')
+            .select('full_name')
+            .eq('id', referral.referrer_id)
+            .single();
+
+        if (referrerError) throw referrerError;
+
+        referralEligible = true;
+
+        referralBox.innerHTML = `
+            <p class="text-pink-300 font-bold text-lg">
+                ¡Tiene un 10% de descuento!
+            </p>
+
+            <p class="text-sm text-gray-300 mt-2">
+                Referida por: ${escapeHTML(referrer.full_name)}
+            </p>
+
+            <p class="text-xs text-gray-400 mt-2">
+                El descuento se aplicará automáticamente al registrar
+                su primera visita.
+            </p>
+        `;
+
+        updatePricePreview();
+
+    }
+
+
+    // 14. PROTEGER TEXTO MOSTRADO EN HTML
+
+    function escapeHTML(value) {
+
+        return String(value ?? '').replace(/[&<>"']/g, character => ({
+
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#039;'
+
+        })[character]);
+
+    }
+
+
+    // 15. CALCULAR EL PRECIO FINAL
+
+    function updatePricePreview() {
+
+        const originalPrice = Number(servicePriceInput.value) || 0;
+
+        const discountPercent = referralEligible ? 10 : 0;
+
+        const discountAmount =
+            originalPrice * discountPercent / 100;
+
+        const finalPrice =
+            originalPrice - discountAmount;
+
+        document.getElementById('original-price').textContent =
+            formatMoney(originalPrice);
+
+        document.getElementById('discount-amount').textContent =
+            formatMoney(discountAmount);
+
+        document.getElementById('final-price').textContent =
+            formatMoney(finalPrice);
+
+        document.getElementById('discount-note').textContent =
+            referralEligible
+                ? 'Descuento de referido del 10% aplicado.'
+                : 'No hay descuento de referido pendiente.';
+
+    }
+
+    servicePriceInput.addEventListener(
+        'input',
+        updatePricePreview
+    );
+
+
+    // 16. SELECCIONAR Y MOSTRAR CLIENTA
+
     async function selectCustomer(customer) {
 
         currentCustomer = customer;
-        appointmentPendingProcessing = null;
+
+        referralEligible = false;
 
         visitForm.reset();
+
         visitMessage.textContent = '';
-        retrySection.classList.add('hidden-section');
 
         document.getElementById('customer-name').textContent =
             customer.full_name;
@@ -677,7 +1081,11 @@
 
         customerSection.classList.remove('hidden-section');
 
+        updatePricePreview();
+
         await refreshLoyaltyCard(customer.id);
+
+        await refreshReferralStatus(customer.id);
 
         customerSection.scrollIntoView({
             behavior: 'smooth',
@@ -687,77 +1095,8 @@
     }
 
 
-    // 13. PROCESAR EL SELLO DE UNA VISITA GUARDADA
-    async function processPendingAppointment() {
+    // 17. REGISTRAR SERVICIO TERMINADO Y PAGADO
 
-        if (!appointmentPendingProcessing) return;
-
-        retryProcessButton.disabled = true;
-        retryProcessButton.textContent = 'Procesando...';
-
-        try {
-
-            const { data, error } = await supabase.rpc(
-                'process_completed_appointment',
-                {
-                    p_appointment_id: appointmentPendingProcessing
-                }
-            );
-
-            if (error) throw error;
-
-            if (data === 'appointment_not_completed') {
-                throw new Error(
-                    'La visita no está marcada como completada en la base de datos.'
-                );
-            }
-
-            if (data === 'appointment_already_processed') {
-
-                visitMessage.textContent =
-                    'Esta visita ya había sido procesada. No se agregó otro sello.';
-
-            } else if (data === 'reward_created') {
-
-                visitMessage.textContent =
-                    '¡Visita registrada! Se completó el ciclo y se generó la recompensa del 50%.';
-
-            } else {
-
-                visitMessage.textContent =
-                    '¡Visita registrada y sello procesado correctamente!';
-
-            }
-
-            appointmentPendingProcessing = null;
-
-            retrySection.classList.add('hidden-section');
-            visitForm.reset();
-
-            await refreshLoyaltyCard(currentCustomer.id);
-
-        } catch (error) {
-
-            console.error(error);
-
-            visitMessage.textContent =
-                'La visita está guardada, pero el sello no pudo procesarse: ' +
-                error.message;
-
-            retrySection.classList.remove('hidden-section');
-
-        } finally {
-
-            retryProcessButton.disabled = false;
-            retryProcessButton.textContent =
-                'Reintentar procesamiento del sello';
-
-        }
-
-    }
-
-
-    // 14. REGISTRAR SERVICIO TERMINADO Y PAGADO
     visitForm.addEventListener('submit', async (event) => {
 
         event.preventDefault();
@@ -768,13 +1107,14 @@
                 'Primero identificá a una clienta con su QR o búsqueda manual.';
 
             return;
+
         }
 
         const serviceName =
             document.getElementById('service-name').value.trim();
 
         const price =
-            Number(document.getElementById('service-price').value);
+            Number(servicePriceInput.value);
 
         const isMaintenance =
             document.getElementById('is-maintenance').checked;
@@ -785,6 +1125,7 @@
                 'Ingresá el servicio realizado.';
 
             return;
+
         }
 
         if (!Number.isFinite(price) || price < 0) {
@@ -793,58 +1134,109 @@
                 'Ingresá un precio válido.';
 
             return;
-        }
 
-        if (appointmentPendingProcessing) {
-
-            visitMessage.textContent =
-                'Hay una visita pendiente de procesar. Reintentá el procesamiento antes de registrar otra.';
-
-            return;
         }
 
         completeVisitButton.disabled = true;
 
         visitMessage.textContent =
-            'Guardando la visita...';
+            'Registrando visita y procesando beneficios...';
 
         try {
 
-            // Guardar la cita como completada porque Paola confirma
-            // que el servicio terminó y fue pagado.
-            const { data: appointment, error } = await supabase
-                .from('appointments')
-                .insert({
+            // Supabase comprueba el beneficio y registra la visita
+            // junto con los sellos correspondientes en una operación.
 
-                    customer_id: currentCustomer.id,
-                    service_name: serviceName,
-                    appointment_date: new Date().toISOString(),
-                    status: 'completed',
-                    is_maintenance: isMaintenance,
-                    price: price,
-                    discount_percent: 0
-
-                })
-                .select('id')
-                .single();
+            const { data, error } = await supabase.rpc(
+                'register_completed_appointment',
+                {
+                    p_customer_id: currentCustomer.id,
+                    p_service_name: serviceName,
+                    p_price: price,
+                    p_is_maintenance: isMaintenance
+                }
+            );
 
             if (error) throw error;
 
-            // Guardar el ID para reintentar el procesamiento
-            // sin crear una segunda cita.
-            appointmentPendingProcessing = appointment.id;
+            if (!data || data.success !== true) {
 
-            visitMessage.textContent =
-                'Visita guardada. Procesando el sello...';
+                throw new Error(
+                    'Supabase no confirmó el registro de la visita.'
+                );
 
-            await processPendingAppointment();
+            }
+
+            const discount = Number(data.discount_percent || 0);
+
+            const finalPrice = Number(data.final_price || 0);
+
+            const originalPrice = Number(data.original_price || 0);
+
+            let resultMessage =
+                '¡Visita registrada y sello procesado correctamente!';
+
+            if (discount > 0) {
+
+                resultMessage =
+                    '¡Visita registrada! Se aplicó el descuento del 10% por referido. ' +
+                    'Total cobrado: ' + formatMoney(finalPrice) + '. ' +
+                    'La persona que la refirió recibió su sello adicional.';
+
+            }
+
+            if (data.processing_result === 'reward_created') {
+
+                resultMessage +=
+                    ' ¡Además, se generó una recompensa del 50%!';
+
+            }
+
+            if (
+                data.processing_result ===
+                'appointment_already_processed'
+            ) {
+
+                resultMessage =
+                    'Esta visita ya había sido procesada. No se agregó otro sello.';
+
+            }
+
+            visitMessage.textContent = resultMessage;
+
+            // Mostrar el cobro registrado.
+
+            document.getElementById('original-price').textContent =
+                formatMoney(originalPrice);
+
+            document.getElementById('discount-amount').textContent =
+                formatMoney(originalPrice - finalPrice);
+
+            document.getElementById('final-price').textContent =
+                formatMoney(finalPrice);
+
+            // Limpiar formulario para evitar registrar accidentalmente
+            // el mismo servicio otra vez.
+
+            visitForm.reset();
+
+            referralEligible = false;
+
+            updatePricePreview();
+
+            // Actualizar información de la tarjeta y del referido.
+
+            await refreshLoyaltyCard(currentCustomer.id);
+
+            await refreshReferralStatus(currentCustomer.id);
 
         } catch (error) {
 
             console.error(error);
 
             visitMessage.textContent =
-                'No se pudo guardar la visita: ' + error.message;
+                'No se pudo completar el registro: ' + error.message +
+                '. Antes de volver a intentar, verificá si la visita quedó registrada.';
 
         } finally {
 
@@ -855,46 +1247,49 @@
     });
 
 
-    // 15. REINTENTAR PROCESAMIENTO
-    retryProcessButton.addEventListener(
-        'click',
-        processPendingAppointment
-    );
+    // 18. ESCANEAR OTRA CLIENTA
 
-
-    // 16. ESCANEAR OTRA CLIENTA
     scanAgainButton.addEventListener('click', () => {
 
         currentCustomer = null;
-        appointmentPendingProcessing = null;
+        referralEligible = false;
 
         customerSection.classList.add('hidden-section');
 
         visitForm.reset();
+
         visitMessage.textContent = '';
 
-        retrySection.classList.add('hidden-section');
+        updatePricePreview();
 
         scannerMessage.textContent =
             'Podés escanear la siguiente clienta.';
 
         searchMessage.textContent = '';
+
         searchResults.innerHTML = '';
+
         searchInput.value = '';
 
     });
 
 
-    // 17. CERRAR SESIÓN
+    // 19. CERRAR SESIÓN
+
     logoutButton.addEventListener('click', async () => {
 
         await stopScanner();
+
         await supabase.auth.signOut();
 
         currentCustomer = null;
 
+        referralEligible = false;
+
         scannerSection.classList.add('hidden-section');
+
         customerSection.classList.add('hidden-section');
+
         loginSection.classList.remove('hidden-section');
 
         loginForm.reset();
@@ -902,14 +1297,17 @@
     });
 
 
-    // 18. RECUPERAR SESIÓN EXISTENTE
+    // 20. RECUPERAR SESIÓN EXISTENTE
+
     async function checkSession() {
 
         const { data, error } =
             await supabase.auth.getSession();
 
         if (!error && data.session) {
+
             await verifyAdmin();
+
         }
 
     }
@@ -917,5 +1315,6 @@
     checkSession();
 
 </script>
+
 </body>
 </html>
