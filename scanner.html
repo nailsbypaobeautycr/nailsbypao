@@ -86,6 +86,34 @@
             </p>
         </div>
 
+        <!-- BÚSQUEDA MANUAL -->
+        <div class="panel rounded-2xl p-5 mb-5">
+            <h2 class="text-lg font-bold text-white mb-3">
+                Buscar clienta manualmente
+            </h2>
+
+            <p class="text-sm text-gray-400 mb-4">
+                Si no tiene el QR a mano, podés buscarla por nombre o teléfono.
+            </p>
+
+            <form id="search-form" class="space-y-3">
+                <input type="search" id="search-input"
+                    placeholder="Nombre o número de teléfono"
+                    autocomplete="off"
+                    class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600">
+
+                <button id="search-button"
+                    class="w-full p-3 rounded-lg border border-pink-300 text-white font-bold">
+                    Buscar clienta
+                </button>
+            </form>
+
+            <p id="search-message"
+                class="text-sm text-gray-400 mt-3" aria-live="polite"></p>
+
+            <div id="search-results" class="space-y-2 mt-3"></div>
+        </div>
+
         <!-- FICHA DE CLIENTA -->
         <div id="customer-section"
             class="hidden-section panel rounded-2xl p-5 mb-5">
@@ -259,6 +287,12 @@
 
     const scannerMessage = document.getElementById('scanner-message');
 
+    const searchForm = document.getElementById('search-form');
+    const searchInput = document.getElementById('search-input');
+    const searchButton = document.getElementById('search-button');
+    const searchMessage = document.getElementById('search-message');
+    const searchResults = document.getElementById('search-results');
+
     const visitForm = document.getElementById('visit-form');
     const visitMessage = document.getElementById('visit-message');
     const completeVisitButton = document.getElementById('complete-visit-button');
@@ -319,7 +353,7 @@
 
         try {
 
-            const { data, error } =
+            const { error } =
                 await supabase.auth.signInWithPassword({
 
                     email: document.getElementById('email').value.trim(),
@@ -466,14 +500,7 @@
                 return;
             }
 
-            currentCustomer = data;
-            appointmentPendingProcessing = null;
-
-            visitForm.reset();
-            visitMessage.textContent = '';
-            retrySection.classList.add('hidden-section');
-
-            await showCustomer(data);
+            await selectCustomer(data);
 
             scannerMessage.textContent =
                 'Clienta identificada correctamente.';
@@ -492,7 +519,117 @@
     }
 
 
-    // 10. CONSULTAR TARJETA DE FIDELIZACIÓN
+    // 10. BÚSQUEDA MANUAL POR NOMBRE O TELÉFONO
+    searchForm.addEventListener('submit', async (event) => {
+
+        event.preventDefault();
+
+        const term = searchInput.value.trim();
+
+        if (term.length < 2) {
+            searchMessage.textContent =
+                'Ingresá al menos dos caracteres para buscar.';
+            return;
+        }
+
+        searchButton.disabled = true;
+        searchMessage.textContent = 'Buscando clientas...';
+        searchResults.innerHTML = '';
+
+        try {
+
+            // Evitamos caracteres especiales en la búsqueda
+            const safeTerm = term.replace(/[,%()]/g, '');
+
+            const { data, error } = await supabase
+                .from('customers')
+                .select(`
+                    id,
+                    full_name,
+                    phone,
+                    email,
+                    referral_code,
+                    qr_token
+                `)
+                .or(
+                    `full_name.ilike.%${safeTerm}%,phone.ilike.%${safeTerm}%`
+                )
+                .order('full_name', { ascending: true })
+                .limit(10);
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+                searchMessage.textContent =
+                    'No encontramos clientas con esos datos.';
+                return;
+            }
+
+            searchMessage.textContent =
+                `Encontramos ${data.length} resultado(s). Seleccioná una clienta.`;
+
+            data.forEach(customer => {
+
+                const button = document.createElement('button');
+
+                button.type = 'button';
+                button.className =
+                    'w-full text-left p-3 rounded-lg bg-gray-800 border border-gray-700 hover:border-pink-300 text-white';
+
+                const name = document.createElement('strong');
+                name.textContent = customer.full_name;
+
+                const phone = document.createElement('span');
+                phone.className = 'block text-sm text-gray-400';
+                phone.textContent = customer.phone;
+
+                button.appendChild(name);
+                button.appendChild(phone);
+
+                button.addEventListener('click', async () => {
+
+                    searchMessage.textContent =
+                        'Consultando ficha de la clienta...';
+
+                    try {
+
+                        await selectCustomer(customer);
+
+                        searchMessage.textContent =
+                            'Clienta seleccionada correctamente.';
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        searchMessage.textContent =
+                            'No se pudo consultar la tarjeta.';
+
+                    }
+
+                });
+
+                searchResults.appendChild(button);
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            searchMessage.textContent =
+                'Error en la búsqueda: ' + error.message;
+
+        } finally {
+
+            searchButton.disabled = false;
+
+        }
+
+    });
+
+
+    // 11. CONSULTAR TARJETA DE FIDELIZACIÓN
     async function refreshLoyaltyCard(customerId) {
 
         const { data: card, error } = await supabase
@@ -516,8 +653,15 @@
     }
 
 
-    // 11. MOSTRAR FICHA DE CLIENTA
-    async function showCustomer(customer) {
+    // 12. SELECCIONAR Y MOSTRAR CLIENTA
+    async function selectCustomer(customer) {
+
+        currentCustomer = customer;
+        appointmentPendingProcessing = null;
+
+        visitForm.reset();
+        visitMessage.textContent = '';
+        retrySection.classList.add('hidden-section');
 
         document.getElementById('customer-name').textContent =
             customer.full_name;
@@ -533,26 +677,17 @@
 
         customerSection.classList.remove('hidden-section');
 
-        try {
+        await refreshLoyaltyCard(customer.id);
 
-            await refreshLoyaltyCard(customer.id);
-
-        } catch (error) {
-
-            console.error(error);
-
-            document.getElementById('stamp-count').textContent =
-                'No disponible';
-
-            document.getElementById('reward-message').textContent =
-                'No se pudo consultar la tarjeta.';
-
-        }
+        customerSection.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
 
     }
 
 
-    // 12. PROCESAR EL SELLO DE UNA VISITA GUARDADA
+    // 13. PROCESAR EL SELLO DE UNA VISITA GUARDADA
     async function processPendingAppointment() {
 
         if (!appointmentPendingProcessing) return;
@@ -622,7 +757,7 @@
     }
 
 
-    // 13. REGISTRAR SERVICIO TERMINADO Y PAGADO
+    // 14. REGISTRAR SERVICIO TERMINADO Y PAGADO
     visitForm.addEventListener('submit', async (event) => {
 
         event.preventDefault();
@@ -630,7 +765,7 @@
         if (!currentCustomer) {
 
             visitMessage.textContent =
-                'Primero identificá a una clienta con su QR.';
+                'Primero identificá a una clienta con su QR o búsqueda manual.';
 
             return;
         }
@@ -720,14 +855,14 @@
     });
 
 
-    // 14. REINTENTAR PROCESAMIENTO
+    // 15. REINTENTAR PROCESAMIENTO
     retryProcessButton.addEventListener(
         'click',
         processPendingAppointment
     );
 
 
-    // 15. ESCANEAR OTRA CLIENTA
+    // 16. ESCANEAR OTRA CLIENTA
     scanAgainButton.addEventListener('click', () => {
 
         currentCustomer = null;
@@ -743,10 +878,14 @@
         scannerMessage.textContent =
             'Podés escanear la siguiente clienta.';
 
+        searchMessage.textContent = '';
+        searchResults.innerHTML = '';
+        searchInput.value = '';
+
     });
 
 
-    // 16. CERRAR SESIÓN
+    // 17. CERRAR SESIÓN
     logoutButton.addEventListener('click', async () => {
 
         await stopScanner();
@@ -763,7 +902,7 @@
     });
 
 
-    // 17. RECUPERAR SESIÓN EXISTENTE
+    // 18. RECUPERAR SESIÓN EXISTENTE
     async function checkSession() {
 
         const { data, error } =
