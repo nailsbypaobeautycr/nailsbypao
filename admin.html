@@ -1,0 +1,900 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | Nails by Pao</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body {
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+        }
+
+        .panel {
+            background: #262626;
+            border: 1px solid #444;
+        }
+
+        .accent {
+            color: #e6a8d7;
+        }
+
+        .btn-primary {
+            background: #e6a8d7;
+            color: #1a1a1a;
+        }
+
+        .btn-primary:hover {
+            background: #d88bc4;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hidden-section {
+            display: none;
+        }
+
+        input, textarea {
+            color-scheme: dark;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-5">
+
+    <main class="max-w-5xl mx-auto">
+
+        <header class="text-center my-8">
+            <h1 class="text-3xl md:text-4xl font-bold accent">
+                Nails by Pao
+            </h1>
+            <p class="text-gray-400 mt-2">
+                Panel administrativo
+            </p>
+        </header>
+
+        <!-- INICIO DE SESIÓN -->
+
+        <section id="login-section" class="panel max-w-md mx-auto rounded-2xl p-8 shadow-2xl">
+
+            <form id="login-form" class="space-y-5">
+
+                <div>
+                    <label for="email" class="block text-gray-300 mb-2">
+                        Correo electrónico
+                    </label>
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        autocomplete="username"
+                        class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
+                        placeholder="Correo de Paola"
+                    >
+                </div>
+
+                <div>
+                    <label for="password" class="block text-gray-300 mb-2">
+                        Contraseña
+                    </label>
+                    <input
+                        type="password"
+                        id="password"
+                        required
+                        autocomplete="current-password"
+                        class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
+                        placeholder="Tu contraseña"
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    id="login-button"
+                    class="btn-primary w-full py-3 rounded-lg font-bold"
+                >
+                    Iniciar sesión
+                </button>
+
+                <button
+                    type="button"
+                    id="forgot-password"
+                    class="w-full text-sm text-pink-300 hover:underline"
+                >
+                    ¿Olvidaste tu contraseña?
+                </button>
+
+                <p id="message" class="text-sm text-center text-gray-300"
+                   role="status" aria-live="polite"></p>
+
+            </form>
+        </section>
+
+
+        <!-- PANEL ADMINISTRATIVO -->
+
+        <section id="dashboard-section" class="hidden-section">
+
+            <div class="panel rounded-2xl p-5 mb-6 flex flex-wrap justify-between items-center gap-4">
+
+                <div>
+                    <h2 class="text-xl font-bold text-white">
+                        Administración
+                    </h2>
+                    <p id="admin-email" class="text-sm text-pink-300 mt-1"></p>
+                </div>
+
+                <button
+                    type="button"
+                    id="logout-button"
+                    class="border border-gray-600 text-gray-300 px-5 py-2 rounded-lg hover:bg-gray-700"
+                >
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+
+            <!-- RESUMEN -->
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+
+                <div class="panel rounded-xl p-5">
+                    <p class="text-gray-400 text-sm">Clientas registradas</p>
+                    <p id="total-customers" class="text-3xl font-bold accent mt-2">0</p>
+                </div>
+
+                <div class="panel rounded-xl p-5">
+                    <p class="text-gray-400 text-sm">Estado del sistema</p>
+                    <p class="text-lg font-semibold text-green-400 mt-2">
+                        Conectado
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- REGISTRO DE CLIENTAS -->
+
+            <div class="panel rounded-2xl p-6 mb-6">
+
+                <h2 class="text-xl font-bold text-white mb-2">
+                    Registrar nueva clienta
+                </h2>
+
+                <p class="text-sm text-gray-400 mb-6">
+                    Completá los datos para crear su tarjeta digital.
+                </p>
+
+                <form id="customer-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <div>
+                        <label for="customer-name" class="block text-gray-300 mb-2">
+                            Nombre completo *
+                        </label>
+                        <input
+                            type="text"
+                            id="customer-name"
+                            required
+                            maxlength="150"
+                            class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
+                            placeholder="Nombre y apellidos"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="customer-phone" class="block text-gray-300 mb-2">
+                            Teléfono *
+                        </label>
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            required
+                            maxlength="30"
+                            class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
+                            placeholder="Ej. 8888-8888"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="customer-email" class="block text-gray-300 mb-2">
+                            Correo electrónico
+                        </label>
+                        <input
+                            type="email"
+                            id="customer-email"
+                            class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
+                            placeholder="correo@ejemplo.com"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="customer-birth" class="block text-gray-300 mb-2">
+                            Fecha de nacimiento
+                        </label>
+                        <input
+                            type="date"
+                            id="customer-birth"
+                            class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
+                        >
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="customer-notes" class="block text-gray-300 mb-2">
+                            Observaciones
+                        </label>
+                        <textarea
+                            id="customer-notes"
+                            rows="3"
+                            maxlength="1000"
+                            class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600"
+                            placeholder="Información adicional sobre la clienta..."
+                        ></textarea>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label class="flex items-start gap-3 text-sm text-gray-300">
+                            <input
+                                type="checkbox"
+                                id="customer-reminders"
+                                class="mt-1 accent-pink-300"
+                            >
+                            <span>
+                                La clienta autoriza recibir recordatorios de mantenimiento.
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <button
+                            type="submit"
+                            id="save-customer-button"
+                            class="btn-primary w-full md:w-auto px-8 py-3 rounded-lg font-bold"
+                        >
+                            Registrar clienta
+                        </button>
+                    </div>
+
+                    <p id="customer-message"
+                       class="md:col-span-2 text-sm text-gray-300"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </form>
+            </div>
+
+
+            <!-- LISTADO DE CLIENTAS -->
+
+            <div class="panel rounded-2xl p-6 mb-6">
+
+                <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
+
+                    <div>
+                        <h2 class="text-xl font-bold text-white">
+                            Directorio de clientas
+                        </h2>
+                        <p class="text-sm text-gray-400 mt-1">
+                            Consultá los registros y sus códigos QR.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refresh-customers"
+                        class="border border-gray-600 text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-700"
+                    >
+                        Actualizar
+                    </button>
+
+                </div>
+
+                <input
+                    type="search"
+                    id="customer-search"
+                    placeholder="Buscar por nombre o teléfono..."
+                    class="w-full p-3 rounded-lg bg-gray-800 border border-gray-600 mb-5"
+                >
+
+                <p id="list-message" class="text-sm text-gray-400 mb-3"></p>
+
+                <div id="customers-list" class="space-y-3">
+
+                    <p class="text-gray-400 text-sm">
+                        Iniciá sesión para consultar las clientas.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- VISUALIZACIÓN DEL QR -->
+
+            <div id="qr-section" class="hidden-section panel rounded-2xl p-6 mb-6 text-center">
+
+                <h2 class="text-xl font-bold text-white mb-2">
+                    Código QR de la clienta
+                </h2>
+
+                <p id="qr-customer-name" class="text-pink-300 mb-5"></p>
+
+                <div class="bg-white rounded-xl p-5 inline-block">
+                    <div id="qr-container"></div>
+                </div>
+
+                <p class="text-gray-400 text-xs mt-4">
+                    Este código identifica a la clienta.
+                    No otorga sellos ni autoriza operaciones.
+                </p>
+
+                <p id="qr-referral-code" class="text-sm text-gray-300 mt-4"></p>
+
+                <button
+                    type="button"
+                    id="close-qr"
+                    class="mt-5 border border-gray-600 text-gray-300 px-6 py-2 rounded-lg hover:bg-gray-700"
+                >
+                    Cerrar
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer class="text-center text-gray-500 text-xs mt-8 mb-5">
+            Nails by Pao © 2026
+        </footer>
+
+    </main>
+
+
+    <script type="module">
+
+        // 1. CONEXIÓN CON SUPABASE
+
+        import { createClient } from
+            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        const SUPABASE_URL =
+            'https://cyzcpyjlghdqdhirzbij.supabase.co';
+
+        const SUPABASE_KEY =
+            'sb_publishable_W6lbZmRQ3xlRu8Deeh-vaQ_dkXwkhZP';
+
+        const supabase = createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+
+        // 2. ELEMENTOS DE LA PÁGINA
+
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+
+        const loginForm = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginButton = document.getElementById('login-button');
+        const recoveryButton = document.getElementById('forgot-password');
+        const logoutButton = document.getElementById('logout-button');
+        const message = document.getElementById('message');
+        const adminEmail = document.getElementById('admin-email');
+
+        const customerForm = document.getElementById('customer-form');
+        const customerMessage = document.getElementById('customer-message');
+        const saveCustomerButton = document.getElementById('save-customer-button');
+
+        const customerSearch = document.getElementById('customer-search');
+        const customersList = document.getElementById('customers-list');
+        const totalCustomers = document.getElementById('total-customers');
+        const refreshCustomers = document.getElementById('refresh-customers');
+        const listMessage = document.getElementById('list-message');
+
+        const qrSection = document.getElementById('qr-section');
+        const qrContainer = document.getElementById('qr-container');
+        const qrCustomerName = document.getElementById('qr-customer-name');
+        const qrReferralCode = document.getElementById('qr-referral-code');
+        const closeQr = document.getElementById('close-qr');
+
+
+        // 3. DATOS TEMPORALES EN MEMORIA
+
+        let customersCache = [];
+
+
+        // 4. FUNCIONES DE INTERFAZ
+
+        function showMessage(text) {
+            message.textContent = text;
+        }
+
+        function showLogin() {
+            dashboardSection.classList.add('hidden-section');
+            loginSection.classList.remove('hidden-section');
+            passwordInput.value = '';
+            adminEmail.textContent = '';
+        }
+
+        function showDashboard(user) {
+            loginSection.classList.add('hidden-section');
+            dashboardSection.classList.remove('hidden-section');
+            adminEmail.textContent = user.email || '';
+
+            loadCustomers();
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[character]);
+        }
+
+
+        // 5. VERIFICAR PERMISOS ADMINISTRATIVOS
+
+        async function verifyAdmin(user) {
+
+            const { data, error } =
+                await supabase.rpc('is_admin');
+
+            if (error || data !== true) {
+
+                console.error('Error verificando administrador:', error);
+
+                await supabase.auth.signOut();
+
+                showLogin();
+
+                showMessage(
+                    'No se pudo verificar el permiso administrativo.'
+                );
+
+                return false;
+            }
+
+            showDashboard(user);
+
+            return true;
+        }
+
+
+        // 6. INICIAR SESIÓN
+
+        loginForm.addEventListener('submit', async (event) => {
+
+            event.preventDefault();
+
+            loginButton.disabled = true;
+            loginButton.textContent = 'Verificando...';
+
+            showMessage('Conectando con Supabase...');
+
+            try {
+
+                const { data, error } =
+                    await supabase.auth.signInWithPassword({
+                        email: emailInput.value.trim(),
+                        password: passwordInput.value
+                    });
+
+                if (error) {
+                    showMessage('Error: ' + error.message);
+                    return;
+                }
+
+                await verifyAdmin(data.user);
+
+            } catch (error) {
+
+                console.error(error);
+                showMessage('Ocurrió un error inesperado.');
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = 'Iniciar sesión';
+
+            }
+
+        });
+
+
+        // 7. RECUPERAR CONTRASEÑA
+
+        recoveryButton.addEventListener('click', async () => {
+
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                showMessage('Primero escribí el correo electrónico.');
+                emailInput.focus();
+                return;
+            }
+
+            recoveryButton.disabled = true;
+            showMessage('Enviando solicitud...');
+
+            try {
+
+                const redirectURL = new URL(
+                    './reset-password.html',
+                    window.location.href
+                ).href;
+
+                const { error } =
+                    await supabase.auth.resetPasswordForEmail(email, {
+                        redirectTo: redirectURL
+                    });
+
+                if (error) {
+                    showMessage('Error: ' + error.message);
+                    return;
+                }
+
+                showMessage(
+                    'Si el correo está registrado, recibirás instrucciones.'
+                );
+
+            } catch (error) {
+
+                console.error(error);
+                showMessage('Error al solicitar la recuperación.');
+
+            } finally {
+
+                recoveryButton.disabled = false;
+
+            }
+
+        });
+
+
+        // 8. CERRAR SESIÓN
+
+        logoutButton.addEventListener('click', async () => {
+
+            logoutButton.disabled = true;
+
+            const { error } = await supabase.auth.signOut();
+
+            if (error) {
+                console.error(error);
+                logoutButton.disabled = false;
+                return;
+            }
+
+            customersCache = [];
+            customersList.innerHTML = '';
+            totalCustomers.textContent = '0';
+
+            qrSection.classList.add('hidden-section');
+
+            showLogin();
+            showMessage('Sesión cerrada correctamente.');
+
+            logoutButton.disabled = false;
+
+        });
+
+
+        // 9. REGISTRAR UNA CLIENTA
+
+        customerForm.addEventListener('submit', async (event) => {
+
+            event.preventDefault();
+
+            saveCustomerButton.disabled = true;
+            saveCustomerButton.textContent = 'Guardando...';
+
+            customerMessage.textContent = 'Registrando clienta...';
+
+            const customer = {
+                full_name: document.getElementById('customer-name').value.trim(),
+                phone: document.getElementById('customer-phone').value.trim(),
+                email: document.getElementById('customer-email').value.trim() || null,
+                birth_date: document.getElementById('customer-birth').value || null,
+                notes: document.getElementById('customer-notes').value.trim() || null,
+                accepts_reminders: document.getElementById('customer-reminders').checked
+            };
+
+            try {
+
+                const { data, error } = await supabase
+                    .from('customers')
+                    .insert(customer)
+                    .select()
+                    .single();
+
+                if (error) {
+
+                    console.error(error);
+
+                    customerMessage.textContent =
+                        'No se pudo registrar: ' + error.message;
+
+                    return;
+                }
+
+                customerMessage.textContent =
+                    '¡Clienta registrada correctamente!';
+
+                customerForm.reset();
+
+                await loadCustomers();
+
+                showCustomerQR(data);
+
+            } catch (error) {
+
+                console.error(error);
+
+                customerMessage.textContent =
+                    'Ocurrió un error inesperado al registrar.';
+
+            } finally {
+
+                saveCustomerButton.disabled = false;
+                saveCustomerButton.textContent = 'Registrar clienta';
+
+            }
+
+        });
+
+
+        // 10. CONSULTAR CLIENTAS EN SUPABASE
+
+        async function loadCustomers() {
+
+            listMessage.textContent = 'Cargando directorio...';
+
+            customersList.innerHTML = '';
+
+            try {
+
+                const { data, error } = await supabase
+                    .from('customers')
+                    .select(`
+                        id,
+                        full_name,
+                        phone,
+                        email,
+                        birth_date,
+                        notes,
+                        accepts_reminders,
+                        created_at,
+                        referral_code,
+                        qr_token
+                    `)
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+
+                    console.error(error);
+
+                    listMessage.textContent =
+                        'No se pudo cargar el directorio: ' + error.message;
+
+                    return;
+                }
+
+                customersCache = data || [];
+
+                totalCustomers.textContent = customersCache.length;
+
+                renderCustomers(customersCache);
+
+                listMessage.textContent =
+                    customersCache.length + ' clientas encontradas.';
+
+            } catch (error) {
+
+                console.error(error);
+
+                listMessage.textContent =
+                    'Ocurrió un error al consultar las clientas.';
+
+            }
+
+        }
+
+
+        // 11. MOSTRAR EL DIRECTORIO
+
+        function renderCustomers(customers) {
+
+            if (!customers.length) {
+
+                customersList.innerHTML = `
+                    <p class="text-gray-400 text-sm">
+                        No se encontraron clientas.
+                    </p>
+                `;
+
+                return;
+            }
+
+            customersList.innerHTML = customers.map(customer => `
+
+                <article class="bg-gray-800 border border-gray-700 rounded-xl p-4">
+
+                    <div class="flex flex-wrap justify-between items-center gap-4">
+
+                        <div class="min-w-0">
+
+                            <h3 class="font-bold text-white">
+                                ${escapeHTML(customer.full_name)}
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mt-1">
+                                ${escapeHTML(customer.phone)}
+                            </p>
+
+                            <p class="text-gray-500 text-xs mt-1">
+                                Código de referido:
+                                ${escapeHTML(customer.referral_code)}
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            data-qr-id="${escapeHTML(customer.id)}"
+                            class="show-qr-btn btn-primary px-4 py-2 rounded-lg text-sm font-bold"
+                        >
+                            Ver QR
+                        </button>
+
+                    </div>
+
+                </article>
+
+            `).join('');
+
+        }
+
+
+        // 12. BUSCAR POR NOMBRE O TELÉFONO
+
+        customerSearch.addEventListener('input', () => {
+
+            const search = customerSearch.value
+                .trim()
+                .toLowerCase();
+
+            const filtered = customersCache.filter(customer => {
+
+                const name = (customer.full_name || '').toLowerCase();
+                const phone = (customer.phone || '').toLowerCase();
+
+                return name.includes(search) || phone.includes(search);
+
+            });
+
+            renderCustomers(filtered);
+
+            listMessage.textContent =
+                filtered.length + ' resultados encontrados.';
+
+        });
+
+
+        // 13. ACTUALIZAR DIRECTORIO
+
+        refreshCustomers.addEventListener('click', loadCustomers);
+
+
+        // 14. MOSTRAR EL QR DE UNA CLIENTA
+
+        function showCustomerQR(customer) {
+
+            if (!customer.qr_token) {
+                alert('Esta clienta no tiene un código QR registrado.');
+                return;
+            }
+
+            qrContainer.innerHTML = '';
+
+            qrCustomerName.textContent = customer.full_name;
+
+            qrReferralCode.textContent =
+                'Código de referido: ' + customer.referral_code;
+
+            qrSection.classList.remove('hidden-section');
+
+            if (typeof QRCode === 'undefined') {
+
+                qrContainer.textContent =
+                    'No se pudo cargar el generador de QR.';
+
+                return;
+            }
+
+            new QRCode(qrContainer, {
+                text: customer.qr_token,
+                width: 220,
+                height: 220,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            qrSection.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+
+        }
+
+
+        // 15. BOTONES PARA VER CADA QR
+
+        customersList.addEventListener('click', (event) => {
+
+            const button = event.target.closest('.show-qr-btn');
+
+            if (!button) return;
+
+            const customer = customersCache.find(
+                item => item.id === button.dataset.qrId
+            );
+
+            if (customer) {
+                showCustomerQR(customer);
+            }
+
+        });
+
+
+        // 16. CERRAR VISUALIZACIÓN DEL QR
+
+        closeQr.addEventListener('click', () => {
+
+            qrSection.classList.add('hidden-section');
+            qrContainer.innerHTML = '';
+
+        });
+
+
+        // 17. COMPROBAR SESIÓN EXISTENTE
+
+        async function checkExistingSession() {
+
+            const { data, error } =
+                await supabase.auth.getSession();
+
+            if (error) {
+
+                showMessage('No se pudo comprobar la sesión.');
+
+                return;
+            }
+
+            if (data.session) {
+
+                await verifyAdmin(data.session.user);
+
+            }
+
+        }
+
+        checkExistingSession();
+
+    </script>
+
+</body>
+</html>

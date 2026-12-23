@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Escáner QR | Nails by Pao</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+        }
+
+        .panel {
+            background: #262626;
+            border: 1px solid #444;
+        }
+
+        .accent {
+            color: #e6a8d7;
+        }
+
+        .btn-primary {
+            background: #e6a8d7;
+            color: #1a1a1a;
+        }
+
+        .btn-primary:disabled {
+            opacity: .5;
+        }
+
+        #reader {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        #reader video {
+            border-radius: 12px;
+        }
+
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-4">
+
+    <main class="max-w-xl mx-auto">
+
+        <header class="text-center py-6">
+            <h1 class="text-3xl font-bold accent">
+                Nails by Pao
+            </h1>
+            <p class="text-gray-400 mt-2">
+                Escáner de clientas
+            </p>
+        </header>
+
+
+        <!-- AUTENTICACIÓN -->
+
+        <section id="login-section" class="panel rounded-2xl p-6">
+
+            <h2 class="text-xl font-bold text-white mb-5">
+                Acceso administrativo
+            </h2>
+
+            <form id="login-form" class="space-y-4">
+
+                <input
+                    type="email"
+                    id="email"
+                    required
+                    placeholder="Correo electrónico"
+                    autocomplete="username"
+                    class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    required
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                    class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                >
+
+                <button
+                    id="login-button"
+                    class="btn-primary w-full p-3 rounded-lg font-bold"
+                >
+                    Iniciar sesión
+                </button>
+
+                <p id="login-message" class="text-sm text-center text-gray-300"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ESCÁNER -->
+
+        <section id="scanner-section" class="hidden-section">
+
+            <div class="panel rounded-2xl p-5 mb-5">
+
+                <div class="flex justify-between items-center gap-3 mb-4">
+
+                    <div>
+                        <h2 class="text-lg font-bold text-white">
+                            Escanear código QR
+                        </h2>
+                        <p class="text-gray-400 text-sm">
+                            Colocá el QR frente a la cámara.
+                        </p>
+                    </div>
+
+                    <button
+                        id="logout-button"
+                        class="text-sm text-pink-300"
+                    >
+                        Salir
+                    </button>
+
+                </div>
+
+                <div id="reader"></div>
+
+                <button
+                    id="start-camera"
+                    class="btn-primary w-full p-3 rounded-lg font-bold mt-4"
+                >
+                    Activar cámara
+                </button>
+
+                <button
+                    id="stop-camera"
+                    class="hidden-section w-full p-3 rounded-lg border border-gray-600 text-gray-300 mt-3"
+                >
+                    Detener cámara
+                </button>
+
+                <p id="scanner-message" class="text-center text-sm text-gray-400 mt-4">
+                    La cámara está apagada.
+                </p>
+
+            </div>
+
+
+            <!-- FICHA DE CLIENTA -->
+
+            <div id="customer-section" class="hidden-section panel rounded-2xl p-5">
+
+                <h2 class="text-xl font-bold accent mb-5">
+                    Ficha de la clienta
+                </h2>
+
+                <div class="space-y-3">
+
+                    <div>
+                        <p class="text-gray-500 text-xs">Nombre completo</p>
+                        <p id="customer-name" class="text-white font-semibold"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-500 text-xs">Teléfono</p>
+                        <p id="customer-phone" class="text-white"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-500 text-xs">Correo</p>
+                        <p id="customer-email" class="text-white"></p>
+                    </div>
+
+                    <div>
+                        <p class="text-gray-500 text-xs">Código de referido</p>
+                        <p id="customer-referral" class="text-pink-300"></p>
+                    </div>
+
+                </div>
+
+                <div class="border-t border-gray-700 mt-5 pt-5">
+
+                    <h3 class="text-white font-semibold mb-3">
+                        Tarjeta de fidelización
+                    </h3>
+
+                    <p id="stamp-count" class="text-3xl font-bold accent">
+                        0 / 6
+                    </p>
+
+                    <p id="reward-message" class="text-sm text-gray-400 mt-2">
+                        Consultando tarjeta...
+                    </p>
+
+                </div>
+
+                <p class="text-xs text-gray-500 mt-5">
+                    La lectura del QR solamente identifica a la clienta.
+                    No agrega sellos ni modifica sus recompensas.
+                </p>
+
+                <button
+                    id="scan-again"
+                    class="btn-primary w-full p-3 rounded-lg font-bold mt-5"
+                >
+                    Escanear otra clienta
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer class="text-center text-gray-600 text-xs py-8">
+            Nails by Pao © 2026
+        </footer>
+
+    </main>
+
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <script type="module">
+
+        // 1. CONEXIÓN CON SUPABASE
+
+        import { createClient } from
+            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        const SUPABASE_URL =
+            'https://cyzcpyjlghdqdhirzbij.supabase.co';
+
+        const SUPABASE_KEY =
+            'sb_publishable_W6lbZmRQ3xlRu8Deeh-vaQ_dkXwkhZP';
+
+        const supabase = createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+
+        // 2. ELEMENTOS
+
+        const loginSection = document.getElementById('login-section');
+        const scannerSection = document.getElementById('scanner-section');
+        const customerSection = document.getElementById('customer-section');
+
+        const loginForm = document.getElementById('login-form');
+        const loginMessage = document.getElementById('login-message');
+
+        const startCamera = document.getElementById('start-camera');
+        const stopCamera = document.getElementById('stop-camera');
+        const logoutButton = document.getElementById('logout-button');
+        const scanAgain = document.getElementById('scan-again');
+
+        const scannerMessage = document.getElementById('scanner-message');
+
+        let scanner = null;
+        let cameraActive = false;
+        let processingQR = false;
+
+
+        // 3. MOSTRAR PANEL
+
+        function showScanner() {
+            loginSection.classList.add('hidden-section');
+            scannerSection.classList.remove('hidden-section');
+        }
+
+
+        // 4. VERIFICAR ADMINISTRADOR
+
+        async function verifyAdmin(user) {
+
+            const { data, error } =
+                await supabase.rpc('is_admin');
+
+            if (error || data !== true) {
+
+                await supabase.auth.signOut();
+
+                loginSection.classList.remove('hidden-section');
+                scannerSection.classList.add('hidden-section');
+
+                loginMessage.textContent =
+                    'Esta cuenta no tiene permisos administrativos.';
+
+                return false;
+            }
+
+            showScanner();
+
+            return true;
+        }
+
+
+        // 5. INICIAR SESIÓN
+
+        loginForm.addEventListener('submit', async (event) => {
+
+            event.preventDefault();
+
+            const button = document.getElementById('login-button');
+
+            button.disabled = true;
+            loginMessage.textContent = 'Verificando acceso...';
+
+            try {
+
+                const { data, error } =
+                    await supabase.auth.signInWithPassword({
+                        email: document.getElementById('email').value.trim(),
+                        password: document.getElementById('password').value
+                    });
+
+                if (error) {
+                    loginMessage.textContent =
+                        'Error: ' + error.message;
+                    return;
+                }
+
+                await verifyAdmin(data.user);
+
+            } catch (error) {
+
+                console.error(error);
+
+                loginMessage.textContent =
+                    'Error al conectar con Supabase.';
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+
+        });
+
+
+        // 6. ACTIVAR CÁMARA
+
+        startCamera.addEventListener('click', async () => {
+
+            if (typeof Html5Qrcode === 'undefined') {
+
+                scannerMessage.textContent =
+                    'No se pudo cargar el lector QR. Revisá tu conexión.';
+
+                return;
+            }
+
+            startCamera.disabled = true;
+
+            scannerMessage.textContent =
+                'Solicitando permiso para utilizar la cámara...';
+
+            try {
+
+                if (!scanner) {
+
+                    scanner = new Html5Qrcode('reader');
+
+                }
+
+                await scanner.start(
+                    { facingMode: 'environment' },
+                    {
+                        fps: 10,
+                        qrbox: {
+                            width: 240,
+                            height: 240
+                        }
+                    },
+                    handleQR,
+                    () => {}
+                );
+
+                cameraActive = true;
+
+                startCamera.classList.add('hidden-section');
+                stopCamera.classList.remove('hidden-section');
+
+                scannerMessage.textContent =
+                    'Cámara activa. Escaneá el QR de la clienta.';
+
+            } catch (error) {
+
+                console.error(error);
+
+                scannerMessage.textContent =
+                    'No se pudo activar la cámara. Revisá los permisos del navegador.';
+
+            } finally {
+
+                startCamera.disabled = false;
+
+            }
+
+        });
+
+
+        // 7. DETENER CÁMARA
+
+        async function stopScanner() {
+
+            if (scanner && cameraActive) {
+
+                await scanner.stop();
+
+                cameraActive = false;
+
+            }
+
+            startCamera.classList.remove('hidden-section');
+            stopCamera.classList.add('hidden-section');
+
+        }
+
+        stopCamera.addEventListener('click', stopScanner);
+
+
+        // 8. PROCESAR QR
+
+        async function handleQR(decodedText) {
+
+            if (processingQR) return;
+
+            processingQR = true;
+
+            scannerMessage.textContent =
+                'Código detectado. Consultando clienta...';
+
+            await stopScanner();
+
+            try {
+
+                const token = decodedText.trim();
+
+                const { data, error } = await supabase
+                    .from('customers')
+                    .select(`
+                        id,
+                        full_name,
+                        phone,
+                        email,
+                        referral_code,
+                        qr_token
+                    `)
+                    .eq('qr_token', token)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                if (!data) {
+
+                    scannerMessage.textContent =
+                        'No encontramos una clienta con ese código QR.';
+
+                    processingQR = false;
+
+                    return;
+                }
+
+                await showCustomer(data);
+
+                scannerMessage.textContent =
+                    'Clienta identificada correctamente.';
+
+            } catch (error) {
+
+                console.error(error);
+
+                scannerMessage.textContent =
+                    'Ocurrió un error al consultar la clienta.';
+
+            }
+
+            processingQR = false;
+
+        }
+
+
+        // 9. MOSTRAR FICHA Y TARJETA
+
+        async function showCustomer(customer) {
+
+            document.getElementById('customer-name').textContent =
+                customer.full_name;
+
+            document.getElementById('customer-phone').textContent =
+                customer.phone;
+
+            document.getElementById('customer-email').textContent =
+                customer.email || 'No registrado';
+
+            document.getElementById('customer-referral').textContent =
+                customer.referral_code || 'No disponible';
+
+            customerSection.classList.remove('hidden-section');
+
+            const { data: card, error } = await supabase
+                .from('loyalty_cards')
+                .select('stamp_count')
+                .eq('customer_id', customer.id)
+                .maybeSingle();
+
+            if (error) {
+
+                console.error(error);
+
+                document.getElementById('stamp-count').textContent =
+                    'No disponible';
+
+                document.getElementById('reward-message').textContent =
+                    'No se pudo consultar la tarjeta.';
+
+                return;
+            }
+
+            const stamps = card?.stamp_count ?? 0;
+
+            document.getElementById('stamp-count').textContent =
+                stamps + ' / 6';
+
+            document.getElementById('reward-message').textContent =
+                card
+                    ? 'Sellos acumulados en el ciclo actual.'
+                    : 'Esta clienta todavía no tiene una tarjeta de sellos.';
+
+        }
+
+
+        // 10. ESCANEAR OTRA CLIENTA
+
+        scanAgain.addEventListener('click', () => {
+
+            customerSection.classList.add('hidden-section');
+
+            scannerMessage.textContent =
+                'Podés escanear el siguiente código.';
+
+        });
+
+
+        // 11. CERRAR SESIÓN
+
+        logoutButton.addEventListener('click', async () => {
+
+            await stopScanner();
+
+            await supabase.auth.signOut();
+
+            scannerSection.classList.add('hidden-section');
+            customerSection.classList.add('hidden-section');
+            loginSection.classList.remove('hidden-section');
+
+            loginForm.reset();
+
+        });
+
+
+        // 12. RECUPERAR SESIÓN EXISTENTE
+
+        async function checkSession() {
+
+            const { data, error } =
+                await supabase.auth.getSession();
+
+            if (!error && data.session) {
+
+                await verifyAdmin(data.session.user);
+
+            }
+
+        }
+
+        checkSession();
+
+    </script>
+
+</body>
+</html>
