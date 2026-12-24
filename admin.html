@@ -111,8 +111,61 @@
 
         .action-btn:hover { background: rgba(255,255,255,.1); }
 
+        .customer-card {
+            cursor: pointer;
+            transition: border-color .2s ease, background .2s ease, transform .2s ease;
+        }
+
+        .customer-card:hover {
+            border-color: rgba(230,168,215,.65);
+            background: rgba(230,168,215,.045);
+            transform: translateY(-1px);
+        }
+
+        .customer-card:focus-visible {
+            outline: 2px solid var(--nbp-pink);
+            outline-offset: 3px;
+        }
+
+        .detail-section {
+            background: rgba(255,255,255,.035);
+            border: 1px solid rgba(243,229,216,.12);
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .detail-label {
+            color: #9ca3af;
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .detail-value {
+            color: #f8f4f6;
+            font-size: .9rem;
+            margin-top: .35rem;
+            overflow-wrap: anywhere;
+        }
+
+        .stamp-dot {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(230,168,215,.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--nbp-pink);
+        }
+
+        .stamp-dot.filled {
+            background: var(--nbp-pink);
+            color: #1a1a1a;
+        }
+
         .modal-backdrop {
-            background: rgba(0,0,0,.78);
+            background: rgba(0,0,0,.82);
             backdrop-filter: blur(5px);
         }
 
@@ -180,7 +233,18 @@
         </div>
 
         <!-- ACCESOS PRINCIPALES -->
-        <nav aria-label="Accesos administrativos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <nav aria-label="Accesos administrativos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+
+            <a href="#account-requests" class="quick-link">
+                <span class="quick-icon"><i class="fa-solid fa-user-check"></i></span>
+                <span>
+                    <strong class="block text-white text-sm">Solicitudes</strong>
+                    <small class="text-gray-400 text-xs">
+                        <span id="pending-requests-count">0</span> pendientes
+                    </small>
+                </span>
+            </a>
+
             <a href="#customer-registration" class="quick-link">
                 <span class="quick-icon"><i class="fa-solid fa-user-plus"></i></span>
                 <span>
@@ -224,6 +288,33 @@
             <div class="panel rounded-xl p-5">
                 <p class="text-gray-400 text-sm">Estado del sistema</p>
                 <p class="text-lg font-semibold text-green-400 mt-2">Conectado</p>
+            </div>
+        </div>
+
+        <!-- SOLICITUDES DE CUENTAS -->
+        <div id="account-requests" class="panel rounded-2xl p-6 mb-6">
+
+            <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
+                <div>
+                    <h2 class="brand-title text-2xl font-semibold text-white">
+                        Solicitudes de cuentas
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-1">
+                        Revisá las cuentas que desean vincularse con una ficha de clienta.
+                    </p>
+                </div>
+
+                <button type="button" id="refresh-requests" class="border border-gray-600 text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-700">
+                    <i class="fa-solid fa-rotate mr-1"></i> Actualizar
+                </button>
+            </div>
+
+            <p id="requests-message" class="text-sm text-gray-400 mb-4" role="status" aria-live="polite">
+                Las solicitudes aparecerán aquí.
+            </p>
+
+            <div id="requests-list" class="space-y-4">
+                <p class="text-sm text-gray-400">Iniciá sesión para consultar las solicitudes.</p>
             </div>
         </div>
 
@@ -286,7 +377,7 @@
             <div class="flex flex-wrap justify-between items-center gap-4 mb-5">
                 <div>
                     <h2 class="text-xl font-bold text-white">Directorio de clientas</h2>
-                    <p class="text-sm text-gray-400 mt-1">Editá, archivá y restaurá registros.</p>
+                    <p class="text-sm text-gray-400 mt-1">Tocá una clienta para consultar su ficha completa.</p>
                 </div>
 
                 <button type="button" id="refresh-customers" class="border border-gray-600 text-gray-300 px-4 py-2 rounded-lg hover:bg-gray-700">
@@ -311,8 +402,145 @@
             </div>
         </div>
 
+        <!-- FICHA COMPLETA DE CLIENTA -->
+        <div id="detail-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-3 sm:p-5">
+            <div class="panel rounded-2xl w-full max-w-3xl max-h-[94vh] overflow-y-auto">
+
+                <div class="sticky top-0 z-10 bg-[#242124] border-b border-white/10 p-5 flex justify-between items-center">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-gray-400">Expediente de clienta</p>
+                        <h2 id="detail-name" class="brand-title text-2xl sm:text-3xl font-semibold text-white mt-1">Ficha de clienta</h2>
+                    </div>
+
+                    <button type="button" id="close-detail" class="text-gray-400 hover:text-white text-2xl px-2" aria-label="Cerrar ficha">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span id="detail-status" class="text-xs px-3 py-1 rounded-full"></span>
+                            <p id="detail-created" class="text-xs text-gray-500 mt-2"></p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="detail-edit" class="action-btn text-blue-300">
+                                <i class="fa-solid fa-pen mr-1"></i> Editar
+                            </button>
+
+                            <button type="button" id="detail-qr" class="action-btn text-pink-300">
+                                <i class="fa-solid fa-qrcode mr-1"></i> Ver QR
+                            </button>
+                        </div>
+                    </div>
+
+                    <section class="detail-section">
+                        <h3 class="text-sm font-semibold text-pink-300 mb-4">
+                            <i class="fa-solid fa-user mr-2"></i>Información personal
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <p class="detail-label">Teléfono</p>
+                                <p id="detail-phone" class="detail-value"></p>
+                            </div>
+
+                            <div>
+                                <p class="detail-label">Correo electrónico</p>
+                                <p id="detail-email" class="detail-value"></p>
+                            </div>
+
+                            <div>
+                                <p class="detail-label">Fecha de nacimiento</p>
+                                <p id="detail-birth" class="detail-value"></p>
+                            </div>
+
+                            <div>
+                                <p class="detail-label">Recordatorios</p>
+                                <p id="detail-reminders" class="detail-value"></p>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <p class="detail-label">Observaciones</p>
+                                <p id="detail-notes" class="detail-value whitespace-pre-wrap"></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="detail-section">
+                        <h3 class="text-sm font-semibold text-pink-300 mb-3">
+                            <i class="fa-solid fa-share-nodes mr-2"></i>Código personal de referido
+                        </h3>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <p id="detail-referral-code" class="text-xl font-bold tracking-widest text-white"></p>
+
+                            <button type="button" id="copy-referral-code" class="action-btn text-pink-300">
+                                <i class="fa-regular fa-copy mr-1"></i> Copiar código
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="detail-section">
+                        <div class="flex justify-between items-center gap-3 mb-4">
+                            <h3 class="text-sm font-semibold text-pink-300">
+                                <i class="fa-solid fa-star mr-2"></i>Tarjeta de fidelización
+                            </h3>
+                            <p id="detail-stamp-count" class="text-sm font-bold text-white">0 / 6</p>
+                        </div>
+
+                        <div id="detail-stamps" class="flex flex-wrap gap-3"></div>
+
+                        <p class="text-xs text-gray-400 mt-4">
+                            Al completar seis sellos, la clienta obtiene un 50% de descuento en su próximo mantenimiento.
+                        </p>
+                    </section>
+
+                    <section class="detail-section">
+                        <h3 class="text-sm font-semibold text-pink-300 mb-3">
+                            <i class="fa-solid fa-gift mr-2"></i>Recompensas
+                        </h3>
+
+                        <div id="detail-rewards" class="space-y-2">
+                            <p class="text-sm text-gray-400">Cargando recompensas...</p>
+                        </div>
+                    </section>
+
+                    <section class="detail-section">
+                        <h3 class="text-sm font-semibold text-pink-300 mb-3">
+                            <i class="fa-solid fa-people-arrows-left-right mr-2"></i>Programa de referidos
+                        </h3>
+
+                        <div id="detail-referrals" class="space-y-3">
+                            <p class="text-sm text-gray-400">Cargando referidos...</p>
+                        </div>
+                    </section>
+
+                    <section class="detail-section">
+                        <h3 class="text-sm font-semibold text-pink-300 mb-3">
+                            <i class="fa-solid fa-clock-rotate-left mr-2"></i>Historial de visitas
+                        </h3>
+
+                        <div id="detail-visits" class="space-y-3">
+                            <p class="text-sm text-gray-400">Cargando historial...</p>
+                        </div>
+                    </section>
+
+                    <p id="detail-message" class="text-sm text-gray-400" role="status" aria-live="polite"></p>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="button" id="close-detail-bottom" class="border border-gray-600 text-gray-300 px-6 py-2 rounded-lg hover:bg-gray-700">
+                            Cerrar ficha
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- MODAL PARA EDITAR -->
-        <div id="edit-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+        <div id="edit-modal" class="hidden fixed inset-0 z-[70] modal-backdrop flex items-center justify-center p-4">
             <div class="panel rounded-2xl p-6 w-full max-w-xl max-h-[90vh] overflow-y-auto">
                 <div class="flex justify-between items-center mb-5">
                     <h2 class="brand-title text-2xl font-semibold text-white">Editar clienta</h2>
@@ -432,10 +660,18 @@
     const refreshCustomers = $('refresh-customers');
     const listMessage = $('list-message');
 
+    const requestsList = $('requests-list');
+    const requestsMessage = $('requests-message');
+    const refreshRequests = $('refresh-requests');
+    const pendingRequestsCount = $('pending-requests-count');
+
     const editModal = $('edit-modal');
     const editForm = $('edit-form');
     const editMessage = $('edit-message');
     const saveEditButton = $('save-edit-button');
+
+    const detailModal = $('detail-modal');
+    const detailMessage = $('detail-message');
 
     const qrSection = $('qr-section');
     const qrContainer = $('qr-container');
@@ -445,6 +681,8 @@
     // 3. DATOS TEMPORALES
 
     let customersCache = [];
+    let pendingRequestsCache = [];
+    let selectedCustomer = null;
 
     // 4. FUNCIONES GENERALES
 
@@ -462,6 +700,20 @@
         })[character]);
     }
 
+    function formatDate(value) {
+        if (!value) return 'No registrada';
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return 'No registrada';
+
+        return date.toLocaleDateString('es-CR', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        });
+    }
+
     function showLogin() {
         dashboardSection.classList.add('hidden-section');
         loginSection.classList.remove('hidden-section');
@@ -469,11 +721,16 @@
         adminEmail.textContent = '';
     }
 
-    function showDashboard(user) {
+    async function showDashboard(user) {
         loginSection.classList.add('hidden-section');
         dashboardSection.classList.remove('hidden-section');
         adminEmail.textContent = user.email || '';
-        loadCustomers();
+
+        // Primero cargar las fichas de clientas.
+        await loadCustomers();
+
+        // Después cargar las solicitudes pendientes.
+        await loadPendingRequests();
     }
 
     // 5. VERIFICAR PERMISOS
@@ -489,7 +746,7 @@
             return false;
         }
 
-        showDashboard(user);
+        await showDashboard(user);
         return true;
     }
 
@@ -574,11 +831,17 @@
         }
 
         customersCache = [];
+        pendingRequestsCache = [];
+
         customersList.innerHTML = '';
+        requestsList.innerHTML = '';
         totalCustomers.textContent = '0';
+        pendingRequestsCount.textContent = '0';
+
         qrSection.classList.add('hidden-section');
 
         closeEditModal();
+        closeDetailModal();
         showLogin();
         showMessage('Sesión cerrada correctamente.');
 
@@ -646,7 +909,658 @@
         }
     });
 
-    // 10. CARGAR DIRECTORIO
+
+    // 10. SOLICITUDES DE CUENTAS
+
+    async function loadPendingRequests() {
+        requestsMessage.textContent = 'Consultando solicitudes...';
+        requestsList.innerHTML = '';
+
+        try {
+            const { data, error } = await supabase.rpc(
+                'get_pending_customer_requests'
+            );
+
+            if (error) {
+                console.error('Error consultando solicitudes:', error);
+
+                requestsMessage.textContent =
+                    'No se pudieron consultar las solicitudes: ' + error.message;
+
+                pendingRequestsCount.textContent = '0';
+
+                requestsList.innerHTML = `
+                    <p class="text-sm text-red-300">
+                        Ocurrió un error al consultar las solicitudes.
+                    </p>
+                `;
+                return;
+            }
+
+            pendingRequestsCache = data || [];
+            pendingRequestsCount.textContent = pendingRequestsCache.length;
+
+            renderPendingRequests();
+
+        } catch (error) {
+            console.error('Error inesperado consultando solicitudes:', error);
+
+            requestsMessage.textContent =
+                'Ocurrió un error inesperado al consultar las solicitudes.';
+
+            requestsList.innerHTML = `
+                <p class="text-sm text-red-300">
+                    No fue posible cargar las solicitudes.
+                </p>
+            `;
+        }
+    }
+
+    function renderPendingRequests() {
+        if (!pendingRequestsCache.length) {
+            requestsMessage.textContent = 'No hay solicitudes pendientes.';
+
+            requestsList.innerHTML = `
+                <div class="rounded-xl border border-green-900 bg-green-950/30 p-5">
+                    <p class="text-green-300 text-sm">
+                        <i class="fa-solid fa-circle-check mr-2"></i>
+                        Todo al día. No hay solicitudes pendientes de aprobación.
+                    </p>
+                </div>
+            `;
+            return;
+        }
+
+        requestsMessage.textContent =
+            pendingRequestsCache.length +
+            (pendingRequestsCache.length === 1
+                ? ' solicitud pendiente de revisión.'
+                : ' solicitudes pendientes de revisión.');
+
+        const availableCustomers = customersCache.filter(customer =>
+            !customer.is_archived && !customer.auth_user_id
+        );
+
+        requestsList.innerHTML = pendingRequestsCache.map(request => {
+            const requestEmail = (request.email || '').trim().toLowerCase();
+
+            const matchingCustomer = availableCustomers.find(customer =>
+                (customer.email || '').trim().toLowerCase() === requestEmail
+            );
+
+            const options = availableCustomers.map(customer => {
+                const selected = matchingCustomer &&
+                    matchingCustomer.id === customer.id
+                    ? 'selected'
+                    : '';
+
+                return `
+                    <option value="${escapeHTML(customer.id)}" ${selected}>
+                        ${escapeHTML(customer.full_name)}
+                        · ${escapeHTML(customer.phone)}
+                    </option>
+                `;
+            }).join('');
+
+            const emailAlreadyRegistered = customersCache.some(customer =>
+                (customer.email || '').trim().toLowerCase() === requestEmail
+            );
+
+            return `
+                <article
+                    class="rounded-xl border border-gray-700 bg-gray-800/70 p-4"
+                    data-request-card
+                    data-request-id="${escapeHTML(request.request_id)}"
+                >
+
+                    <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+
+                        <div class="min-w-0">
+                            <p class="text-xs uppercase tracking-widest text-gray-500 mb-1">
+                                Cuenta solicitante
+                            </p>
+
+                            <p class="text-white font-semibold break-all">
+                                <i class="fa-solid fa-envelope text-pink-300 mr-2"></i>
+                                ${escapeHTML(request.email || 'Correo no disponible')}
+                            </p>
+
+                            <p class="text-gray-500 text-xs mt-2">
+                                Solicitud recibida: ${formatDate(request.created_at)}
+                            </p>
+                        </div>
+
+                        <span class="text-xs bg-yellow-900/60 text-yellow-200 px-3 py-1 rounded-full">
+                            Pendiente
+                        </span>
+                    </div>
+
+                    <!-- OPCIÓN 1: VINCULAR FICHA EXISTENTE -->
+
+                    <div class="border-t border-white/10 pt-4">
+                        <h3 class="text-white font-semibold text-sm mb-3">
+                            <i class="fa-solid fa-link text-pink-300 mr-2"></i>
+                            Opción 1. Vincular una clienta existente
+                        </h3>
+
+                        ${
+                            availableCustomers.length
+                                ? `
+                                    <label class="block text-gray-300 text-sm mb-2">
+                                        Seleccioná la ficha correspondiente:
+                                    </label>
+
+                                    <select
+                                        data-customer-select
+                                        class="w-full p-3 rounded-lg bg-gray-900 border border-gray-600 text-sm"
+                                    >
+                                        <option value="">Seleccionar clienta...</option>
+                                        ${options}
+                                    </select>
+
+                                    <button
+                                        type="button"
+                                        data-action="approve"
+                                        class="btn-primary w-full sm:w-auto px-6 py-3 rounded-lg font-bold mt-3"
+                                    >
+                                        <i class="fa-solid fa-link mr-2"></i>
+                                        Aprobar y vincular cuenta
+                                    </button>
+                                `
+                                : `
+                                    <p class="text-yellow-200 text-sm">
+                                        No hay fichas activas disponibles para vincular.
+                                    </p>
+                                `
+                        }
+                    </div>
+
+                    <!-- OPCIÓN 2: CREAR FICHA NUEVA -->
+
+                    <div class="border-t border-white/10 mt-5 pt-5">
+
+                        <h3 class="text-white font-semibold text-sm mb-2">
+                            <i class="fa-solid fa-user-plus text-pink-300 mr-2"></i>
+                            Opción 2. Crear una clienta nueva
+                        </h3>
+
+                        <p class="text-gray-400 text-xs mb-4">
+                            Utilizá esta opción cuando la persona todavía no tenga una ficha en el directorio.
+                            El correo se tomará automáticamente de la solicitud.
+                        </p>
+
+                        ${
+                            emailAlreadyRegistered
+                                ? `
+                                    <div class="rounded-lg border border-yellow-800 bg-yellow-950/30 p-3 mb-4">
+                                        <p class="text-yellow-200 text-sm">
+                                            <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                                            Este correo ya aparece en el directorio. Revisá la ficha existente y utilizá la opción 1 si corresponde.
+                                        </p>
+                                    </div>
+                                `
+                                : ''
+                        }
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-2">
+                                    Correo de la solicitud
+                                </label>
+
+                                <input
+                                    type="email"
+                                    readonly
+                                    value="${escapeHTML(request.email || '')}"
+                                    class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-400 text-sm"
+                                >
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-2">
+                                    Nombre completo *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    maxlength="150"
+                                    required
+                                    data-new-name
+                                    autocomplete="name"
+                                    placeholder="Nombre y apellidos"
+                                    class="w-full p-3 rounded-lg bg-gray-900 border border-gray-600 text-sm"
+                                >
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-2">
+                                    Teléfono *
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    maxlength="30"
+                                    required
+                                    data-new-phone
+                                    autocomplete="tel"
+                                    placeholder="Ej. 8888-8888"
+                                    class="w-full p-3 rounded-lg bg-gray-900 border border-gray-600 text-sm"
+                                >
+                            </div>
+
+                            <div>
+                                <label class="block text-gray-300 text-xs mb-2">
+                                    Fecha de nacimiento
+                                </label>
+
+                                <input
+                                    type="date"
+                                    data-new-birth
+                                    class="w-full p-3 rounded-lg bg-gray-900 border border-gray-600 text-sm"
+                                >
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block text-gray-300 text-xs mb-2">
+                                    Observaciones
+                                </label>
+
+                                <textarea
+                                    rows="2"
+                                    maxlength="1000"
+                                    data-new-notes
+                                    placeholder="Información adicional (opcional)"
+                                    class="w-full p-3 rounded-lg bg-gray-900 border border-gray-600 text-sm"
+                                ></textarea>
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="flex items-start gap-3 text-sm text-gray-300">
+                                    <input
+                                        type="checkbox"
+                                        data-new-reminders
+                                        class="mt-1 accent-pink-300"
+                                    >
+                                    <span>
+                                        La clienta autoriza recibir recordatorios de mantenimiento.
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            data-action="create-link"
+                            ${emailAlreadyRegistered || !request.email ? 'disabled' : ''}
+                            class="btn-primary w-full sm:w-auto px-6 py-3 rounded-lg font-bold mt-4"
+                        >
+                            <i class="fa-solid fa-user-plus mr-2"></i>
+                            Crear ficha y vincular cuenta
+                        </button>
+
+                        <p class="text-gray-500 text-xs mt-3">
+                            La nueva ficha se creará sin referido. Si la creación se completa pero falla la vinculación, podrás utilizar la opción 1 para vincularla posteriormente.
+                        </p>
+
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    // OPCIÓN 1: APROBAR Y VINCULAR UNA FICHA EXISTENTE
+
+    async function approveCustomerRequest(requestId, customerId, card) {
+        if (!requestId || !customerId) {
+            alert('Seleccioná una clienta antes de aprobar la solicitud.');
+            return;
+        }
+
+        const request = pendingRequestsCache.find(item =>
+            item.request_id === requestId
+        );
+
+        const customer = customersCache.find(item =>
+            item.id === customerId
+        );
+
+        if (!request || !customer) {
+            alert('No se pudo identificar la solicitud o la ficha seleccionada. Actualizá los datos e intentá de nuevo.');
+            return;
+        }
+
+        if (customer.is_archived || customer.auth_user_id) {
+            alert('Esta ficha ya no está disponible para vincular. Actualizá el directorio.');
+            await loadCustomers();
+            await loadPendingRequests();
+            return;
+        }
+
+        const confirmed = confirm(
+            '¿Confirmás esta vinculación?\n\n' +
+            'Cuenta: ' + (request.email || 'Sin correo') + '\n' +
+            'Ficha de clienta: ' + customer.full_name + '\n' +
+            'Teléfono: ' + customer.phone + '\n\n' +
+            'La cuenta tendrá acceso al perfil de esta clienta dentro del Club de Beneficios.'
+        );
+
+        if (!confirmed) return;
+
+        const approveButton = card.querySelector('[data-action="approve"]');
+
+        if (approveButton) {
+            approveButton.disabled = true;
+            approveButton.textContent = 'Vinculando...';
+        }
+
+        try {
+            const { data, error } = await supabase.rpc(
+                'approve_customer_account_request',
+                {
+                    p_request_id: requestId,
+                    p_customer_id: customerId
+                }
+            );
+
+            if (error) {
+                console.error('Error aprobando solicitud:', error);
+
+                alert(
+                    'No se pudo aprobar la solicitud:\n' +
+                    error.message
+                );
+
+                if (approveButton) {
+                    approveButton.disabled = false;
+                    approveButton.innerHTML =
+                        '<i class="fa-solid fa-link mr-2"></i>Aprobar y vincular cuenta';
+                }
+
+                return;
+            }
+
+            if (data !== true) {
+                alert('La función no confirmó la vinculación. Revisá el estado de la solicitud.');
+
+                if (approveButton) {
+                    approveButton.disabled = false;
+                    approveButton.innerHTML =
+                        '<i class="fa-solid fa-link mr-2"></i>Aprobar y vincular cuenta';
+                }
+                return;
+            }
+
+            alert(
+                '¡Cuenta vinculada correctamente!\n\n' +
+                'Correo: ' + (request.email || '') + '\n' +
+                'Clienta: ' + customer.full_name
+            );
+
+            await loadCustomers();
+            await loadPendingRequests();
+
+        } catch (error) {
+            console.error('Error inesperado aprobando solicitud:', error);
+
+            alert(
+                'Ocurrió un error inesperado al aprobar.\n' +
+                'Actualizá las solicitudes antes de intentar otra vez.'
+            );
+
+            if (approveButton) {
+                approveButton.disabled = false;
+                approveButton.innerHTML =
+                    '<i class="fa-solid fa-link mr-2"></i>Aprobar y vincular cuenta';
+            }
+        }
+    }
+
+    // OPCIÓN 2: CREAR UNA FICHA NUEVA Y VINCULARLA
+
+    async function createCustomerAndLinkRequest(requestId, card) {
+        if (!requestId || !card) return;
+
+        const request = pendingRequestsCache.find(item =>
+            item.request_id === requestId
+        );
+
+        if (!request || !request.email) {
+            alert('No se encontró el correo de esta solicitud.');
+            return;
+        }
+
+        const nameInput = card.querySelector('[data-new-name]');
+        const phoneInput = card.querySelector('[data-new-phone]');
+        const birthInput = card.querySelector('[data-new-birth]');
+        const notesInput = card.querySelector('[data-new-notes]');
+        const remindersInput = card.querySelector('[data-new-reminders]');
+        const createButton = card.querySelector('[data-action="create-link"]');
+
+        if (!nameInput || !phoneInput || !createButton) return;
+
+        const fullName = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const email = request.email.trim().toLowerCase();
+
+        if (!fullName || !phone) {
+            alert('Completá el nombre completo y el teléfono de la clienta.');
+            return;
+        }
+
+        // Comprobar nuevamente el correo contra el directorio actualizado.
+        const existingEmail = customersCache.find(customer =>
+            (customer.email || '').trim().toLowerCase() === email
+        );
+
+        if (existingEmail) {
+            alert(
+                'Ya existe una ficha con este correo:\n\n' +
+                existingEmail.full_name + '\n' +
+                existingEmail.phone + '\n\n' +
+                'No se creará otra ficha. Utilizá la opción 1 para vincular la existente.'
+            );
+            return;
+        }
+
+        // El teléfono puede ser compartido por familiares.
+        const existingPhone = customersCache.find(customer =>
+            (customer.phone || '').replace(/\D/g, '') === phone.replace(/\D/g, '')
+        );
+
+        if (existingPhone) {
+            const continueWithSamePhone = confirm(
+                'Advertencia: este teléfono ya aparece en otra ficha:\n\n' +
+                existingPhone.full_name + '\n' +
+                existingPhone.phone + '\n\n' +
+                '¿Confirmás que se trata de otra clienta y querés continuar?'
+            );
+
+            if (!continueWithSamePhone) return;
+        }
+
+        const confirmed = confirm(
+            '¿Confirmás la creación de esta nueva clienta?\n\n' +
+            'Nombre: ' + fullName + '\n' +
+            'Teléfono: ' + phone + '\n' +
+            'Correo: ' + email + '\n\n' +
+            'Se creará su ficha y se vinculará la cuenta del Club de Beneficios.'
+        );
+
+        if (!confirmed) return;
+
+        // Evitar doble clic durante toda la operación.
+        createButton.disabled = true;
+        createButton.textContent = 'Creando ficha...';
+
+        card.querySelectorAll('[data-action]').forEach(button => {
+            button.disabled = true;
+        });
+
+        let createdCustomerId = null;
+
+        try {
+            // PRIMER PASO: crear la ficha.
+            const { data, error } = await supabase.rpc(
+                'register_customer_with_referral',
+                {
+                    p_full_name: fullName,
+                    p_phone: phone,
+                    p_email: email,
+                    p_birth_date: birthInput.value || null,
+                    p_notes: notesInput.value.trim() || null,
+                    p_accepts_reminders: remindersInput.checked,
+                    p_referral_code: null
+                }
+            );
+
+            if (error) {
+                console.error('Error creando ficha:', error);
+
+                alert(
+                    'No se pudo confirmar la creación de la ficha.\n\n' +
+                    error.message + '\n\n' +
+                    'Por seguridad, no vamos a repetir automáticamente la operación. ' +
+                    'Actualizá el directorio y verificá si la ficha se creó antes de intentarlo nuevamente.'
+                );
+
+                await loadCustomers();
+                await loadPendingRequests();
+                return;
+            }
+
+            if (!data || !data.customer_id) {
+                console.error('Respuesta inesperada al crear ficha:', data);
+
+                alert(
+                    'Supabase no devolvió el identificador de la nueva ficha.\n\n' +
+                    'Actualizá el directorio y verificá si la clienta fue creada antes de realizar otra operación.'
+                );
+
+                await loadCustomers();
+                await loadPendingRequests();
+                return;
+            }
+
+            createdCustomerId = data.customer_id;
+
+            // SEGUNDO PASO: vincular la cuenta a la ficha recién creada.
+            createButton.textContent = 'Vinculando cuenta...';
+
+            const { data: approved, error: approvalError } = await supabase.rpc(
+                'approve_customer_account_request',
+                {
+                    p_request_id: requestId,
+                    p_customer_id: createdCustomerId
+                }
+            );
+
+            if (approvalError || approved !== true) {
+                console.error(
+                    'La ficha fue creada, pero no se confirmó la vinculación:',
+                    approvalError
+                );
+
+                alert(
+                    'La ficha de la clienta SÍ fue creada correctamente.\n\n' +
+                    'Pero no se pudo confirmar la vinculación de la cuenta.\n\n' +
+                    'No volvas a crear la ficha.\n\n' +
+                    'Actualizá el directorio y las solicitudes. Después utilizá la opción 1 para vincular la ficha recién creada.\n\n' +
+                    (approvalError ? 'Detalle: ' + approvalError.message : '')
+                );
+
+                await loadCustomers();
+                await loadPendingRequests();
+                return;
+            }
+
+            alert(
+                '¡Proceso completado!\n\n' +
+                'Se creó la ficha de:\n' + fullName + '\n\n' +
+                'Correo: ' + email + '\n' +
+                'Teléfono: ' + phone + '\n\n' +
+                'La cuenta quedó vinculada correctamente al Club de Beneficios.'
+            );
+
+            await loadCustomers();
+            await loadPendingRequests();
+
+        } catch (error) {
+            console.error('Error inesperado en creación y vinculación:', error);
+
+            if (createdCustomerId) {
+                alert(
+                    'La ficha de la clienta ya fue creada.\n\n' +
+                    'No repitás la creación.\n\n' +
+                    'Actualizá el directorio y utilizá la opción 1 para comprobar y completar la vinculación.'
+                );
+            } else {
+                alert(
+                    'Ocurrió un error durante la operación.\n\n' +
+                    'Por seguridad, actualizá el directorio y verificá si la ficha se creó antes de volver a intentarlo.'
+                );
+            }
+
+            await loadCustomers();
+            await loadPendingRequests();
+
+        } finally {
+            // Si la solicitud continúa pendiente, permitir operar nuevamente.
+            // El render de las solicitudes también reconstruye los botones.
+        }
+    }
+
+    // EVENTOS DE LAS DOS OPCIONES
+
+    requestsList.addEventListener('click', async event => {
+        const button = event.target.closest('button[data-action]');
+
+        if (!button) return;
+
+        const card = button.closest('[data-request-card]');
+
+        if (!card) return;
+
+        const requestId = card.dataset.requestId;
+        const action = button.dataset.action;
+
+        if (action === 'approve') {
+            const select = card.querySelector('[data-customer-select]');
+
+            if (!select) return;
+
+            await approveCustomerRequest(
+                requestId,
+                select.value,
+                card
+            );
+
+            return;
+        }
+
+        if (action === 'create-link') {
+            await createCustomerAndLinkRequest(
+                requestId,
+                card
+            );
+        }
+    });
+
+    // ACTUALIZAR SOLICITUDES
+
+    refreshRequests.addEventListener('click', async () => {
+        refreshRequests.disabled = true;
+
+        try {
+            await loadCustomers();
+            await loadPendingRequests();
+        } finally {
+            refreshRequests.disabled = false;
+        }
+    });
+
+
+    // 11. CARGAR DIRECTORIO
 
     async function loadCustomers() {
         listMessage.textContent = 'Cargando directorio...';
@@ -666,6 +1580,7 @@
                     created_at,
                     referral_code,
                     qr_token,
+                    auth_user_id,
                     is_archived,
                     archived_at
                 `)
@@ -689,13 +1604,13 @@
         }
     }
 
-    // 11. FILTRAR Y MOSTRAR CLIENTAS
+    // 12. FILTRAR Y MOSTRAR CLIENTAS
 
     function renderCustomerDirectory() {
         const search = customerSearch.value.trim().toLowerCase();
         const filter = customerFilter.value;
 
-        let filtered = customersCache.filter(customer => {
+        const filtered = customersCache.filter(customer => {
             const name = (customer.full_name || '').toLowerCase();
             const phone = (customer.phone || '').toLowerCase();
 
@@ -726,7 +1641,13 @@
             const archived = customer.is_archived;
 
             return `
-                <article class="bg-gray-800 border ${archived ? 'border-yellow-700' : 'border-gray-700'} rounded-xl p-4">
+                <article
+                    class="customer-card bg-gray-800 border ${archived ? 'border-yellow-700' : 'border-gray-700'} rounded-xl p-4"
+                    data-customer-card
+                    data-id="${escapeHTML(customer.id)}"
+                    tabindex="0"
+                    aria-label="Abrir ficha de ${escapeHTML(customer.full_name)}"
+                >
                     <div class="flex flex-wrap justify-between items-start gap-4">
 
                         <div class="min-w-0 flex-1">
@@ -750,9 +1671,14 @@
                             </p>
 
                             ${archived && customer.archived_at
-                                ? `<p class="text-yellow-300 text-xs mt-2">Archivada: ${new Date(customer.archived_at).toLocaleDateString('es-CR')}</p>`
+                                ? `<p class="text-yellow-300 text-xs mt-2">Archivada: ${formatDate(customer.archived_at)}</p>`
                                 : ''
                             }
+
+                            <p class="text-pink-300 text-xs mt-3">
+                                <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>
+                                Tocar para abrir ficha
+                            </p>
                         </div>
 
                         <div class="flex flex-wrap gap-2">
@@ -782,41 +1708,411 @@
         }).join('');
     }
 
-    // 12. BÚSQUEDA Y FILTROS
+    // 13. BÚSQUEDA Y FILTROS
 
     customerSearch.addEventListener('input', renderCustomerDirectory);
     customerFilter.addEventListener('change', renderCustomerDirectory);
     refreshCustomers.addEventListener('click', loadCustomers);
 
-    // 13. ACCIONES DEL DIRECTORIO
+    // 14. ACCIONES DEL DIRECTORIO Y APERTURA DE FICHA
 
     customersList.addEventListener('click', async event => {
         const button = event.target.closest('button[data-action]');
-        if (!button) return;
 
-        const customer = customersCache.find(item => item.id === button.dataset.id);
-        if (!customer) return;
+        if (button) {
+            const customer = customersCache.find(item => item.id === button.dataset.id);
+            if (!customer) return;
 
-        const action = button.dataset.action;
+            const action = button.dataset.action;
 
-        if (action === 'qr') {
-            showCustomerQR(customer);
+            if (action === 'qr') showCustomerQR(customer);
+            if (action === 'edit') openEditModal(customer);
+            if (action === 'archive') await archiveCustomer(customer);
+            if (action === 'restore') await restoreCustomer(customer);
+
+            return;
         }
 
-        if (action === 'edit') {
-            openEditModal(customer);
-        }
+        const card = event.target.closest('[data-customer-card]');
 
-        if (action === 'archive') {
-            await archiveCustomer(customer);
-        }
+        if (!card) return;
 
-        if (action === 'restore') {
-            await restoreCustomer(customer);
+        const customer = customersCache.find(item => item.id === card.dataset.id);
+
+        if (customer) {
+            await openCustomerDetails(customer);
         }
     });
 
-    // 14. EDITAR CLIENTA
+    customersList.addEventListener('keydown', async event => {
+        if (event.target.closest('button')) return;
+
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+
+        const card = event.target.closest('[data-customer-card]');
+
+        if (!card) return;
+
+        event.preventDefault();
+
+        const customer = customersCache.find(item => item.id === card.dataset.id);
+
+        if (customer) {
+            await openCustomerDetails(customer);
+        }
+    });
+
+    // 15. ABRIR FICHA COMPLETA
+
+    async function openCustomerDetails(customer) {
+        selectedCustomer = customer;
+
+        $('detail-name').textContent = customer.full_name || 'Clienta';
+
+        $('detail-phone').textContent = customer.phone || 'No registrado';
+        $('detail-email').textContent = customer.email || 'No registrado';
+        $('detail-birth').textContent = formatDate(customer.birth_date);
+
+        $('detail-reminders').textContent = customer.accepts_reminders
+            ? 'Autorizados'
+            : 'No autorizados';
+
+        $('detail-notes').textContent = customer.notes || 'Sin observaciones registradas.';
+
+        $('detail-referral-code').textContent = customer.referral_code || 'No disponible';
+
+        $('detail-created').textContent = 'Registrada: ' + formatDate(customer.created_at);
+
+        const status = $('detail-status');
+
+        if (customer.is_archived) {
+            status.textContent = 'Clienta archivada';
+            status.className = 'text-xs px-3 py-1 rounded-full bg-yellow-900 text-yellow-200';
+        } else {
+            status.textContent = 'Clienta activa';
+            status.className = 'text-xs px-3 py-1 rounded-full bg-green-900 text-green-200';
+        }
+
+        $('detail-qr').classList.toggle('hidden', Boolean(customer.is_archived));
+
+        $('detail-stamp-count').textContent = 'Consultando...';
+        $('detail-stamps').innerHTML = '';
+        $('detail-rewards').innerHTML = '<p class="text-sm text-gray-400">Cargando recompensas...</p>';
+        $('detail-referrals').innerHTML = '<p class="text-sm text-gray-400">Cargando referidos...</p>';
+        $('detail-visits').innerHTML = '<p class="text-sm text-gray-400">Cargando historial...</p>';
+
+        detailMessage.textContent = '';
+
+        detailModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        await loadCustomerDetailsData(customer);
+    }
+
+    // 16. CONSULTAR TARJETA, RECOMPENSAS, REFERIDOS Y VISITAS
+
+    async function loadCustomerDetailsData(customer) {
+        try {
+            const [
+                cardResult,
+                rewardsResult,
+                referralsResult,
+                visitsResult
+            ] = await Promise.all([
+
+                supabase
+                    .from('loyalty_cards')
+                    .select('id, stamp_count')
+                    .eq('customer_id', customer.id)
+                    .maybeSingle(),
+
+                supabase
+                    .from('rewards')
+                    .select('id, reward_type, discount_percent, status, earned_at, expires_at, appointment_id')
+                    .eq('customer_id', customer.id)
+                    .order('earned_at', { ascending: false }),
+
+                supabase
+                    .from('referrals')
+                    .select('id, referrer_id, referred_id, status, discount_percent, completed_at, created_at')
+                    .or(`referrer_id.eq.${customer.id},referred_id.eq.${customer.id}`)
+                    .order('created_at', { ascending: false }),
+
+                supabase
+                    .from('appointments')
+                    .select('id, service_name, appointment_date, status, is_maintenance, price, discount_percent, created_at')
+                    .eq('customer_id', customer.id)
+                    .order('appointment_date', { ascending: false })
+                    .limit(20)
+            ]);
+
+            if (cardResult.error) {
+                console.error('Error consultando tarjeta:', cardResult.error);
+            }
+
+            if (rewardsResult.error) {
+                console.error('Error consultando recompensas:', rewardsResult.error);
+            }
+
+            if (referralsResult.error) {
+                console.error('Error consultando referidos:', referralsResult.error);
+            }
+
+            if (visitsResult.error) {
+                console.error('Error consultando visitas:', visitsResult.error);
+            }
+
+            if (!selectedCustomer || selectedCustomer.id !== customer.id) return;
+
+            renderCustomerStamps(cardResult.data);
+            renderCustomerRewards(rewardsResult.data || [], rewardsResult.error);
+            renderCustomerReferrals(referralsResult.data || [], referralsResult.error);
+            renderCustomerVisits(visitsResult.data || [], visitsResult.error);
+
+            if (
+                cardResult.error ||
+                rewardsResult.error ||
+                referralsResult.error ||
+                visitsResult.error
+            ) {
+                detailMessage.textContent = 'Algunas secciones no pudieron cargarse. Revisá la consola para más información.';
+            }
+
+        } catch (error) {
+            console.error('Error cargando ficha:', error);
+            detailMessage.textContent = 'Ocurrió un error al consultar la información de la clienta.';
+        }
+    }
+
+    // 17. MOSTRAR SELLOS
+
+    function renderCustomerStamps(card) {
+        const count = Math.max(0, Math.min(6, Number(card?.stamp_count || 0)));
+
+        $('detail-stamp-count').textContent = count + ' / 6';
+
+        $('detail-stamps').innerHTML = Array.from({ length: 6 }, (_, index) => `
+            <div class="stamp-dot ${index < count ? 'filled' : ''}" aria-label="${index < count ? 'Sello obtenido' : 'Sello pendiente'}">
+                ${index < count
+                    ? '<i class="fa-solid fa-check"></i>'
+                    : '<i class="fa-solid fa-star"></i>'
+                }
+            </div>
+        `).join('');
+    }
+
+    // 18. MOSTRAR RECOMPENSAS
+
+    function renderCustomerRewards(rewards, error) {
+        const container = $('detail-rewards');
+
+        if (error) {
+            container.innerHTML = '<p class="text-sm text-red-300">No se pudieron consultar las recompensas.</p>';
+            return;
+        }
+
+        if (!rewards.length) {
+            container.innerHTML = '<p class="text-sm text-gray-400">Esta clienta todavía no tiene recompensas registradas.</p>';
+            return;
+        }
+
+        container.innerHTML = rewards.map(reward => {
+            const statusLabels = {
+                available: 'Disponible',
+                redeemed: 'Canjeada',
+                expired: 'Vencida'
+            };
+
+            const statusColors = {
+                available: 'text-green-300',
+                redeemed: 'text-blue-300',
+                expired: 'text-gray-400'
+            };
+
+            return `
+                <div class="flex flex-wrap justify-between gap-3 border-b border-white/10 pb-3 last:border-0">
+                    <div>
+                        <p class="text-white text-sm font-semibold">
+                            ${Number(reward.discount_percent || 0)}% de descuento
+                        </p>
+                        <p class="text-gray-400 text-xs mt-1">
+                            ${escapeHTML(reward.reward_type)}
+                        </p>
+                        <p class="text-gray-500 text-xs mt-1">
+                            Obtenida: ${formatDate(reward.earned_at)}
+                        </p>
+                        <p class="text-gray-500 text-xs">
+                            Vence: ${formatDate(reward.expires_at)}
+                        </p>
+                    </div>
+
+                    <div class="text-sm font-semibold ${statusColors[reward.status] || 'text-gray-400'}">
+                        ${statusLabels[reward.status] || escapeHTML(reward.status)}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // 19. MOSTRAR REFERIDOS
+
+    function renderCustomerReferrals(referrals, error) {
+        const container = $('detail-referrals');
+
+        if (error) {
+            container.innerHTML = '<p class="text-sm text-red-300">No se pudieron consultar los referidos.</p>';
+            return;
+        }
+
+        if (!referrals.length) {
+            container.innerHTML = '<p class="text-sm text-gray-400">Esta clienta no tiene referidos registrados.</p>';
+            return;
+        }
+
+        container.innerHTML = referrals.map(referral => {
+            const isReferrer = referral.referrer_id === selectedCustomer.id;
+
+            const otherId = isReferrer
+                ? referral.referred_id
+                : referral.referrer_id;
+
+            const otherCustomer = customersCache.find(item => item.id === otherId);
+
+            const otherName = otherCustomer
+                ? otherCustomer.full_name
+                : 'Registro de clienta';
+
+            const relation = isReferrer
+                ? 'Persona referida'
+                : 'Referida por';
+
+            const statusLabels = {
+                pending: 'Pendiente',
+                completed: 'Completado',
+                cancelled: 'Cancelado'
+            };
+
+            return `
+                <div class="border-b border-white/10 pb-3 last:border-0">
+                    <div class="flex flex-wrap justify-between gap-2">
+                        <div>
+                            <p class="text-white text-sm font-semibold">${relation}: ${escapeHTML(otherName)}</p>
+                            <p class="text-gray-400 text-xs mt-1">
+                                Descuento asociado: ${Number(referral.discount_percent || 0)}%
+                            </p>
+                            <p class="text-gray-500 text-xs mt-1">
+                                Fecha: ${formatDate(referral.created_at)}
+                            </p>
+                        </div>
+
+                        <span class="text-xs text-pink-300">
+                            ${statusLabels[referral.status] || escapeHTML(referral.status)}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // 20. MOSTRAR HISTORIAL DE VISITAS
+
+    function renderCustomerVisits(visits, error) {
+        const container = $('detail-visits');
+
+        if (error) {
+            container.innerHTML = '<p class="text-sm text-red-300">No se pudo consultar el historial de visitas.</p>';
+            return;
+        }
+
+        if (!visits.length) {
+            container.innerHTML = '<p class="text-sm text-gray-400">No hay visitas registradas para esta clienta.</p>';
+            return;
+        }
+
+        container.innerHTML = visits.map(visit => {
+            const price = Number(visit.price || 0);
+            const discount = Number(visit.discount_percent || 0);
+            const finalPrice = price * (1 - discount / 100);
+
+            return `
+                <div class="border-b border-white/10 pb-3 last:border-0">
+                    <div class="flex flex-wrap justify-between gap-3">
+                        <div>
+                            <p class="text-white text-sm font-semibold">${escapeHTML(visit.service_name || 'Servicio')}</p>
+                            <p class="text-gray-400 text-xs mt-1">${formatDate(visit.appointment_date)}</p>
+                            <p class="text-gray-500 text-xs mt-1">
+                                ${visit.is_maintenance ? 'Mantenimiento' : 'Servicio regular'}
+                            </p>
+                            <p class="text-gray-500 text-xs">
+                                Estado: ${escapeHTML(visit.status)}
+                            </p>
+                        </div>
+
+                        <div class="text-right">
+                            <p class="text-white text-sm font-semibold">₡${finalPrice.toLocaleString('es-CR', { maximumFractionDigits: 2 })}</p>
+                            ${discount > 0
+                                ? `<p class="text-green-300 text-xs">${discount}% de descuento</p>`
+                                : ''
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // 21. CERRAR FICHA
+
+    function closeDetailModal() {
+        detailModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        selectedCustomer = null;
+    }
+
+    $('close-detail').addEventListener('click', closeDetailModal);
+    $('close-detail-bottom').addEventListener('click', closeDetailModal);
+
+    detailModal.addEventListener('click', event => {
+        if (event.target === detailModal) closeDetailModal();
+    });
+
+    // 22. COPIAR CÓDIGO DE REFERIDO
+
+    $('copy-referral-code').addEventListener('click', async () => {
+        if (!selectedCustomer?.referral_code) return;
+
+        try {
+            await navigator.clipboard.writeText(selectedCustomer.referral_code);
+            $('copy-referral-code').innerHTML = '<i class="fa-solid fa-check mr-1"></i> Copiado';
+
+            setTimeout(() => {
+                $('copy-referral-code').innerHTML = '<i class="fa-regular fa-copy mr-1"></i> Copiar código';
+            }, 1600);
+
+        } catch (error) {
+            console.error(error);
+            detailMessage.textContent = 'No se pudo copiar automáticamente. Código: ' + selectedCustomer.referral_code;
+        }
+    });
+
+    // 23. ACCIONES DESDE LA FICHA
+
+    $('detail-edit').addEventListener('click', () => {
+        if (!selectedCustomer) return;
+
+        const customer = selectedCustomer;
+
+        closeDetailModal();
+        openEditModal(customer);
+    });
+
+    $('detail-qr').addEventListener('click', () => {
+        if (!selectedCustomer) return;
+
+        showCustomerQR(selectedCustomer);
+    });
+
+    // 24. EDITAR CLIENTA
 
     function openEditModal(customer) {
         $('edit-customer-id').value = customer.id;
@@ -846,7 +2142,13 @@
     });
 
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') closeEditModal();
+        if (event.key === 'Escape') {
+            if (!detailModal.classList.contains('hidden')) {
+                closeDetailModal();
+            } else if (!editModal.classList.contains('hidden')) {
+                closeEditModal();
+            }
+        }
     });
 
     editForm.addEventListener('submit', async event => {
@@ -894,7 +2196,7 @@
         }
     });
 
-    // 15. ARCHIVAR CLIENTA
+    // 25. ARCHIVAR CLIENTA
 
     async function archiveCustomer(customer) {
         const confirmed = confirm(
@@ -921,6 +2223,7 @@
             }
 
             await loadCustomers();
+            await loadPendingRequests();
 
         } catch (error) {
             console.error(error);
@@ -928,7 +2231,7 @@
         }
     }
 
-    // 16. RESTAURAR CLIENTA
+    // 26. RESTAURAR CLIENTA
 
     async function restoreCustomer(customer) {
         const confirmed = confirm(
@@ -955,6 +2258,7 @@
             }
 
             await loadCustomers();
+            await loadPendingRequests();
 
         } catch (error) {
             console.error(error);
@@ -962,7 +2266,7 @@
         }
     }
 
-    // 17. MOSTRAR QR
+    // 27. MOSTRAR QR
 
     function showCustomerQR(customer) {
         if (customer.is_archived) {
@@ -997,14 +2301,14 @@
         qrSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    // 18. CERRAR QR
+    // 28. CERRAR QR
 
     $('close-qr').addEventListener('click', () => {
         qrSection.classList.add('hidden-section');
         qrContainer.innerHTML = '';
     });
 
-    // 19. COMPROBAR SESIÓN EXISTENTE
+    // 29. COMPROBAR SESIÓN EXISTENTE
 
     async function checkExistingSession() {
         const { data, error } = await supabase.auth.getSession();
