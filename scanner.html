@@ -4,55 +4,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Escáner QR | Nails by Pao</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --background: #1a1a1a;
+            --panel: #242124;
+            --pink: #e6a8d7;
+            --pink-dark: #d88bc4;
+            --champagne: #f3e5d8;
+            --border: rgba(230, 168, 215, .20);
+            --muted: #aaa1a8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background: #1a1a1a;
-            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(230, 168, 215, .08),
+                    transparent 40%
+                ),
+                var(--background);
+            color: #f5f0f3;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .brand-title {
+            font-family: 'Cormorant Garamond', serif;
         }
 
         .panel {
-            background: #262626;
-            border: 1px solid #444;
+            background: linear-gradient(
+                145deg,
+                rgba(42, 37, 42, .98),
+                rgba(32, 29, 32, .98)
+            );
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
         }
 
         .accent {
-            color: #e6a8d7;
+            color: var(--pink);
+        }
+
+        .champagne {
+            color: var(--champagne);
         }
 
         .btn-primary {
-            background: #e6a8d7;
-            color: #1a1a1a;
+            background: var(--pink);
+            color: #211b20;
+            transition: .2s ease;
         }
 
         .btn-primary:hover {
-            background: #d88bc4;
+            background: var(--pink-dark);
+            transform: translateY(-1px);
         }
 
         .btn-primary:disabled {
             opacity: .5;
             cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--pink);
+            color: var(--pink);
+            transition: .2s ease;
+        }
+
+        .btn-outline:hover {
+            background: rgba(230, 168, 215, .10);
+        }
+
+        input, select {
+            color-scheme: dark;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--pink) !important;
+            box-shadow: 0 0 0 2px rgba(230, 168, 215, .12);
         }
 
         #reader {
             width: 100%;
             overflow: hidden;
-            border-radius: 12px;
+            border-radius: 14px;
         }
 
         #reader video {
-            border-radius: 12px;
+            border-radius: 14px;
+        }
+
+        #reader__dashboard_section_csr button {
+            background: var(--pink);
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            margin: 5px;
+            color: #211b20;
         }
 
         .hidden-section {
-            display: none;
+            display: none !important;
         }
 
-        input, select {
-            color-scheme: dark;
+        .brand-logo {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
+            margin: 0 auto 10px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,.25));
+        }
+
+        .brand-title {
+            font-size: 2.6rem;
+            line-height: 1;
+            font-weight: 600;
+            color: var(--champagne);
+            letter-spacing: .04em;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.1;
+        }
+
+        .field-label {
+            color: #d9cbd4;
+            font-size: .82rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .field {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 10px;
+            background: #191719;
+            color: white;
+            border: 1px solid #51454f;
+        }
+
+        .divider {
+            border-top: 1px solid rgba(230,168,215,.16);
+        }
+
+        .status-box {
+            background: rgba(15, 15, 15, .35);
+            border: 1px solid rgba(230,168,215,.15);
+        }
+
+        .small-label {
+            color: #9e929b;
+            font-size: .72rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        .stamp-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        footer {
+            color: #756d74;
         }
     </style>
 </head>
@@ -61,18 +196,43 @@
 
 <main class="max-w-xl mx-auto">
 
-    <header class="text-center py-6">
-        <h1 class="text-3xl font-bold accent">Nails by Pao</h1>
-        <p class="text-gray-400 mt-2">Escáner y registro de visitas</p>
+    <!-- IDENTIDAD DE MARCA -->
+
+    <header class="text-center py-7">
+
+        <img
+            src="imgs/logo.png"
+            alt="Nails by Pao"
+            class="brand-logo"
+            onerror="this.style.display='none'"
+        >
+
+        <h1 class="brand-title">
+            Nails by Pao
+        </h1>
+
+        <p class="text-xs tracking-[.25em] uppercase mt-3 accent">
+            Club de beneficios
+        </p>
+
+        <p class="text-gray-400 text-sm mt-2">
+            Escáner y registro de visitas
+        </p>
+
     </header>
+
 
     <!-- AUTENTICACIÓN -->
 
     <section id="login-section" class="panel rounded-2xl p-6">
 
-        <h2 class="text-xl font-bold text-white mb-5">
+        <h2 class="section-title accent mb-2">
             Acceso administrativo
         </h2>
+
+        <p class="text-sm text-gray-400 mb-5">
+            Ingresá con la cuenta autorizada de Nails by Pao.
+        </p>
 
         <form id="login-form" class="space-y-4">
 
@@ -82,7 +242,7 @@
                 required
                 placeholder="Correo electrónico"
                 autocomplete="username"
-                class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                class="field"
             >
 
             <input
@@ -91,12 +251,13 @@
                 required
                 placeholder="Contraseña"
                 autocomplete="current-password"
-                class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                class="field"
             >
 
             <button
                 id="login-button"
-                class="btn-primary w-full p-3 rounded-lg font-bold"
+                type="submit"
+                class="btn-primary w-full p-3 rounded-lg font-semibold"
             >
                 Iniciar sesión
             </button>
@@ -108,6 +269,7 @@
             ></p>
 
         </form>
+
     </section>
 
 
@@ -122,18 +284,19 @@
             <div class="flex justify-between items-center gap-3 mb-4">
 
                 <div>
-                    <h2 class="text-lg font-bold text-white">
+                    <h2 class="section-title accent">
                         Escanear código QR
                     </h2>
 
-                    <p class="text-gray-400 text-sm">
+                    <p class="text-gray-400 text-sm mt-1">
                         Colocá el QR frente a la cámara.
                     </p>
                 </div>
 
                 <button
                     id="logout-button"
-                    class="text-sm text-pink-300"
+                    type="button"
+                    class="text-sm text-pink-300 underline"
                 >
                     Salir
                 </button>
@@ -144,13 +307,15 @@
 
             <button
                 id="start-camera"
-                class="btn-primary w-full p-3 rounded-lg font-bold mt-4"
+                type="button"
+                class="btn-primary w-full p-3 rounded-lg font-semibold mt-4"
             >
                 Activar cámara
             </button>
 
             <button
                 id="stop-camera"
+                type="button"
                 class="hidden-section w-full p-3 rounded-lg border border-gray-600 text-gray-300 mt-3"
             >
                 Detener cámara
@@ -171,8 +336,8 @@
 
         <div class="panel rounded-2xl p-5 mb-5">
 
-            <h2 class="text-lg font-bold text-white mb-3">
-                Buscar clienta manualmente
+            <h2 class="section-title accent mb-2">
+                Buscar clienta
             </h2>
 
             <p class="text-sm text-gray-400 mb-4">
@@ -186,12 +351,13 @@
                     id="search-input"
                     placeholder="Nombre o número de teléfono"
                     autocomplete="off"
-                    class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                    class="field"
                 >
 
                 <button
                     id="search-button"
-                    class="w-full p-3 rounded-lg border border-pink-300 text-white font-bold"
+                    type="submit"
+                    class="btn-outline w-full p-3 rounded-lg font-semibold"
                 >
                     Buscar clienta
                 </button>
@@ -216,30 +382,30 @@
             class="hidden-section panel rounded-2xl p-5 mb-5"
         >
 
-            <h2 class="text-xl font-bold accent mb-5">
+            <h2 class="section-title accent mb-5">
                 Ficha de la clienta
             </h2>
 
-            <div class="space-y-3">
+            <div class="space-y-4">
 
                 <div>
-                    <p class="text-gray-500 text-xs">Nombre completo</p>
-                    <p id="customer-name" class="text-white font-semibold"></p>
+                    <p class="small-label">Nombre completo</p>
+                    <p id="customer-name" class="text-white font-semibold mt-1"></p>
                 </div>
 
                 <div>
-                    <p class="text-gray-500 text-xs">Teléfono</p>
-                    <p id="customer-phone" class="text-white"></p>
+                    <p class="small-label">Teléfono</p>
+                    <p id="customer-phone" class="text-white mt-1"></p>
                 </div>
 
                 <div>
-                    <p class="text-gray-500 text-xs">Correo</p>
-                    <p id="customer-email" class="text-white"></p>
+                    <p class="small-label">Correo</p>
+                    <p id="customer-email" class="text-white mt-1"></p>
                 </div>
 
                 <div>
-                    <p class="text-gray-500 text-xs">Código de referido</p>
-                    <p id="customer-referral" class="text-pink-300"></p>
+                    <p class="small-label">Código de referido</p>
+                    <p id="customer-referral" class="accent mt-1"></p>
                 </div>
 
             </div>
@@ -247,13 +413,13 @@
 
             <!-- TARJETA DE FIDELIZACIÓN -->
 
-            <div class="border-t border-gray-700 mt-5 pt-5">
+            <div class="divider mt-5 pt-5">
 
-                <h3 class="text-white font-semibold mb-3">
+                <h3 class="text-xl champagne font-semibold mb-3">
                     Tarjeta de fidelización
                 </h3>
 
-                <p id="stamp-count" class="text-3xl font-bold accent">
+                <p id="stamp-count" class="stamp-number accent">
                     0 / 6
                 </p>
 
@@ -266,15 +432,15 @@
 
             <!-- ESTADO DEL REFERIDO -->
 
-            <div class="border-t border-gray-700 mt-5 pt-5">
+            <div class="divider mt-5 pt-5">
 
-                <h3 class="text-white font-semibold mb-3">
+                <h3 class="text-xl champagne font-semibold mb-3">
                     Programa de referidos
                 </h3>
 
                 <div
                     id="referral-status"
-                    class="rounded-xl bg-gray-800 border border-gray-700 p-4"
+                    class="status-box rounded-xl p-4"
                 >
                     <p class="text-sm text-gray-400">
                         Consultando beneficio...
@@ -286,15 +452,14 @@
 
             <!-- REGISTRO DE VISITA -->
 
-            <div class="border-t border-gray-700 mt-6 pt-5">
+            <div class="divider mt-6 pt-5">
 
-                <h3 class="text-xl font-bold accent mb-2">
+                <h2 class="section-title accent mb-2">
                     Registrar visita
-                </h3>
+                </h2>
 
                 <p class="text-sm text-gray-400 mb-4">
-                    Completá estos datos únicamente cuando el servicio haya
-                    terminado y esté pagado.
+                    Completá estos datos únicamente cuando el servicio haya terminado y esté pagado.
                 </p>
 
                 <form id="visit-form" class="space-y-4">
@@ -303,7 +468,7 @@
 
                         <label
                             for="service-name"
-                            class="block text-sm text-gray-300 mb-2"
+                            class="field-label"
                         >
                             Servicio realizado
                         </label>
@@ -314,7 +479,7 @@
                             required
                             maxlength="120"
                             placeholder="Ej. Manicura semipermanente"
-                            class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                            class="field"
                         >
 
                     </div>
@@ -324,9 +489,9 @@
 
                         <label
                             for="service-price"
-                            class="block text-sm text-gray-300 mb-2"
+                            class="field-label"
                         >
-                            Precio del servicio antes del descuento (₡)
+                            Precio antes del descuento (₡)
                         </label>
 
                         <input
@@ -337,7 +502,7 @@
                             step="1"
                             inputmode="numeric"
                             placeholder="Ej. 12000"
-                            class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-600"
+                            class="field"
                         >
 
                     </div>
@@ -345,9 +510,9 @@
 
                     <!-- RESUMEN DEL COBRO -->
 
-                    <div class="rounded-xl bg-gray-800 border border-gray-700 p-4">
+                    <div class="status-box rounded-xl p-4">
 
-                        <p class="text-sm text-gray-400 mb-3">
+                        <p class="text-sm champagne mb-3 font-semibold">
                             Resumen del cobro
                         </p>
 
@@ -360,14 +525,14 @@
                             <span class="text-gray-300">
                                 Descuento por referido
                             </span>
-                            <span id="discount-amount" class="text-pink-300">
+                            <span id="discount-amount" class="accent">
                                 ₡0
                             </span>
                         </div>
 
-                        <div class="border-t border-gray-600 pt-3 mt-3 flex justify-between items-center">
+                        <div class="divider pt-3 mt-3 flex justify-between items-center">
 
-                            <span class="font-bold text-white">
+                            <span class="font-semibold text-white">
                                 Total a cobrar
                             </span>
 
@@ -382,7 +547,7 @@
 
                         <p
                             id="discount-note"
-                            class="text-xs text-gray-500 mt-3"
+                            class="text-xs text-gray-400 mt-3"
                         >
                             No hay descuento de referido pendiente.
                         </p>
@@ -411,7 +576,8 @@
 
                     <button
                         id="complete-visit-button"
-                        class="btn-primary w-full p-3 rounded-lg font-bold"
+                        type="submit"
+                        class="btn-primary w-full p-3 rounded-lg font-semibold"
                     >
                         Confirmar servicio pagado y agregar sello
                     </button>
@@ -428,14 +594,14 @@
 
 
             <p class="text-xs text-gray-500 mt-5">
-                El QR solamente identifica a la clienta. Los sellos se agregan
-                al confirmar un servicio terminado y pagado.
+                El QR solamente identifica a la clienta. Los sellos se agregan al confirmar un servicio terminado y pagado.
             </p>
 
 
             <button
                 id="scan-again"
-                class="btn-primary w-full p-3 rounded-lg font-bold mt-5"
+                type="button"
+                class="btn-outline w-full p-3 rounded-lg font-semibold mt-5"
             >
                 Escanear otra clienta
             </button>
@@ -445,7 +611,7 @@
     </section>
 
 
-    <footer class="text-center text-gray-600 text-xs py-8">
+    <footer class="text-center text-xs py-8">
         Nails by Pao © 2026
     </footer>
 
@@ -457,7 +623,9 @@
 
 <script type="module">
 
+    // =====================================================
     // 1. CONEXIÓN CON SUPABASE
+    // =====================================================
 
     import { createClient } from
         'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -468,13 +636,19 @@
     const SUPABASE_KEY =
         'sb_publishable_W6lbZmRQ3xlRu8Deeh-vaQ_dkXwkhZP';
 
+    // Usamos la configuración predeterminada de Supabase.
+    // Esto permite compartir la sesión con admin.html
+    // siempre que ambos usen el mismo proyecto y origen.
+
     const supabase = createClient(
         SUPABASE_URL,
         SUPABASE_KEY
     );
 
 
+    // =====================================================
     // 2. ELEMENTOS DE LA PÁGINA
+    // =====================================================
 
     const loginSection = document.getElementById('login-section');
     const scannerSection = document.getElementById('scanner-section');
@@ -503,19 +677,23 @@
     const servicePriceInput = document.getElementById('service-price');
 
 
+    // =====================================================
     // 3. VARIABLES DE CONTROL
+    // =====================================================
 
     let scanner = null;
     let cameraActive = false;
     let processingQR = false;
 
     let currentCustomer = null;
-
-    // Indica si la clienta tiene derecho al 10%.
     let referralEligible = false;
 
+    let authCheckInProgress = false;
 
+
+    // =====================================================
     // 4. FORMATO DE MONEDA
+    // =====================================================
 
     function formatMoney(value) {
 
@@ -528,7 +706,9 @@
     }
 
 
-    // 5. MOSTRAR PANEL
+    // =====================================================
+    // 5. MOSTRAR Y OCULTAR PANTALLAS
+    // =====================================================
 
     function showScanner() {
 
@@ -538,24 +718,54 @@
     }
 
 
-    // 6. VERIFICAR ADMINISTRADOR
+    function showLogin(message = '') {
+
+        loginSection.classList.remove('hidden-section');
+        scannerSection.classList.add('hidden-section');
+        customerSection.classList.add('hidden-section');
+
+        loginMessage.textContent = message;
+
+    }
+
+
+    // =====================================================
+    // 6. VERIFICAR PERMISOS ADMINISTRATIVOS
+    // =====================================================
 
     async function verifyAdmin() {
 
         const { data, error } =
             await supabase.rpc('is_admin');
 
-        if (error || data !== true) {
+        // Si existe un error de conexión o de Supabase,
+        // no cerramos la sesión automáticamente.
+
+        if (error) {
+
+            console.error('Error verificando administrador:', error);
+
+            showLogin(
+                'No se pudo verificar el acceso. Revisá tu conexión e intentá nuevamente.'
+            );
+
+            return false;
+
+        }
+
+        // Si la cuenta no tiene permisos, sí cerramos
+        // la sesión por seguridad.
+
+        if (data !== true) {
 
             await supabase.auth.signOut();
 
-            loginSection.classList.remove('hidden-section');
-            scannerSection.classList.add('hidden-section');
-
-            loginMessage.textContent =
-                'Esta cuenta no tiene permisos administrativos.';
+            showLogin(
+                'Esta cuenta no tiene permisos administrativos.'
+            );
 
             return false;
+
         }
 
         showScanner();
@@ -565,7 +775,9 @@
     }
 
 
-    // 7. INICIAR SESIÓN
+    // =====================================================
+    // 7. INICIAR SESIÓN MANUALMENTE
+    // =====================================================
 
     loginForm.addEventListener('submit', async (event) => {
 
@@ -588,7 +800,9 @@
 
             if (error) {
 
-                loginMessage.textContent = 'Error: ' + error.message;
+                loginMessage.textContent =
+                    'Error: ' + error.message;
+
                 return;
 
             }
@@ -611,7 +825,84 @@
     });
 
 
-    // 8. ACTIVAR CÁMARA
+    // =====================================================
+    // 8. RECUPERAR SESIÓN EXISTENTE
+    // =====================================================
+
+    async function checkSession() {
+
+        if (authCheckInProgress) return;
+
+        authCheckInProgress = true;
+
+        try {
+
+            const { data, error } =
+                await supabase.auth.getSession();
+
+            if (error) throw error;
+
+            if (data.session) {
+
+                loginMessage.textContent =
+                    'Sesión encontrada. Verificando permisos...';
+
+                await verifyAdmin();
+
+            } else {
+
+                showLogin(
+                    'Iniciá sesión para acceder al escáner.'
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error('Error recuperando sesión:', error);
+
+            showLogin(
+                'No se pudo recuperar la sesión. Podés iniciar sesión nuevamente.'
+            );
+
+        } finally {
+
+            authCheckInProgress = false;
+
+        }
+
+    }
+
+
+    // =====================================================
+    // 9. ESCUCHAR CAMBIOS DE AUTENTICACIÓN
+    // =====================================================
+
+    supabase.auth.onAuthStateChange((event, session) => {
+
+        // Si la sesión se cerró desde administración
+        // o desde esta página, volvemos al acceso.
+
+        if (event === 'SIGNED_OUT' || !session) {
+
+            currentCustomer = null;
+            referralEligible = false;
+
+            scannerSection.classList.add('hidden-section');
+            customerSection.classList.add('hidden-section');
+
+            loginSection.classList.remove('hidden-section');
+
+            loginForm.reset();
+
+        }
+
+    });
+
+
+    // =====================================================
+    // 10. ACTIVAR CÁMARA
+    // =====================================================
 
     startCameraButton.addEventListener('click', async () => {
 
@@ -677,13 +968,23 @@
     });
 
 
-    // 9. DETENER CÁMARA
+    // =====================================================
+    // 11. DETENER CÁMARA
+    // =====================================================
 
     async function stopScanner() {
 
         if (scanner && cameraActive) {
 
-            await scanner.stop();
+            try {
+
+                await scanner.stop();
+
+            } catch (error) {
+
+                console.error('Error deteniendo cámara:', error);
+
+            }
 
             cameraActive = false;
 
@@ -694,10 +995,13 @@
 
     }
 
+
     stopCameraButton.addEventListener('click', stopScanner);
 
 
-    // 10. PROCESAR QR
+    // =====================================================
+    // 12. PROCESAR CÓDIGO QR
+    // =====================================================
 
     async function handleQR(decodedText) {
 
@@ -759,7 +1063,9 @@
     }
 
 
-    // 11. BÚSQUEDA MANUAL
+    // =====================================================
+    // 13. BÚSQUEDA MANUAL
+    // =====================================================
 
     searchForm.addEventListener('submit', async (event) => {
 
@@ -822,7 +1128,7 @@
                 button.type = 'button';
 
                 button.className =
-                    'w-full text-left p-3 rounded-lg bg-gray-800 border border-gray-700 hover:border-pink-300 text-white';
+                    'w-full text-left p-3 rounded-lg bg-black/30 border border-gray-700 hover:border-pink-300 text-white';
 
                 const name = document.createElement('strong');
 
@@ -879,7 +1185,9 @@
     });
 
 
-    // 12. CONSULTAR TARJETA DE FIDELIZACIÓN
+    // =====================================================
+    // 14. CONSULTAR TARJETA DE FIDELIZACIÓN
+    // =====================================================
 
     async function refreshLoyaltyCard(customerId) {
 
@@ -904,13 +1212,16 @@
     }
 
 
-    // 13. CONSULTAR BENEFICIO DE REFERIDO
+    // =====================================================
+    // 15. CONSULTAR BENEFICIO DE REFERIDO
+    // =====================================================
 
     async function refreshReferralStatus(customerId) {
 
         referralEligible = false;
 
-        const referralBox = document.getElementById('referral-status');
+        const referralBox =
+            document.getElementById('referral-status');
 
         referralBox.innerHTML = `
             <p class="text-sm text-gray-400">
@@ -983,7 +1294,7 @@
         referralEligible = true;
 
         referralBox.innerHTML = `
-            <p class="text-pink-300 font-bold text-lg">
+            <p class="text-pink-300 font-semibold text-lg">
                 ¡Tiene un 10% de descuento!
             </p>
 
@@ -1002,7 +1313,9 @@
     }
 
 
-    // 14. PROTEGER TEXTO MOSTRADO EN HTML
+    // =====================================================
+    // 16. PROTEGER TEXTO MOSTRADO EN HTML
+    // =====================================================
 
     function escapeHTML(value) {
 
@@ -1019,13 +1332,17 @@
     }
 
 
-    // 15. CALCULAR EL PRECIO FINAL
+    // =====================================================
+    // 17. CALCULAR PRECIO FINAL
+    // =====================================================
 
     function updatePricePreview() {
 
-        const originalPrice = Number(servicePriceInput.value) || 0;
+        const originalPrice =
+            Number(servicePriceInput.value) || 0;
 
-        const discountPercent = referralEligible ? 10 : 0;
+        const discountPercent =
+            referralEligible ? 10 : 0;
 
         const discountAmount =
             originalPrice * discountPercent / 100;
@@ -1049,13 +1366,16 @@
 
     }
 
+
     servicePriceInput.addEventListener(
         'input',
         updatePricePreview
     );
 
 
-    // 16. SELECCIONAR Y MOSTRAR CLIENTA
+    // =====================================================
+    // 18. SELECCIONAR Y MOSTRAR CLIENTA
+    // =====================================================
 
     async function selectCustomer(customer) {
 
@@ -1095,7 +1415,9 @@
     }
 
 
-    // 17. REGISTRAR SERVICIO TERMINADO Y PAGADO
+    // =====================================================
+    // 19. REGISTRAR SERVICIO TERMINADO Y PAGADO
+    // =====================================================
 
     visitForm.addEventListener('submit', async (event) => {
 
@@ -1144,8 +1466,8 @@
 
         try {
 
-            // Supabase comprueba el beneficio y registra la visita
-            // junto con los sellos correspondientes en una operación.
+            // La función de Supabase valida el beneficio
+            // y registra la visita y sus sellos en una operación.
 
             const { data, error } = await supabase.rpc(
                 'register_completed_appointment',
@@ -1167,11 +1489,14 @@
 
             }
 
-            const discount = Number(data.discount_percent || 0);
+            const discount =
+                Number(data.discount_percent || 0);
 
-            const finalPrice = Number(data.final_price || 0);
+            const finalPrice =
+                Number(data.final_price || 0);
 
-            const originalPrice = Number(data.original_price || 0);
+            const originalPrice =
+                Number(data.original_price || 0);
 
             let resultMessage =
                 '¡Visita registrada y sello procesado correctamente!';
@@ -1215,8 +1540,8 @@
             document.getElementById('final-price').textContent =
                 formatMoney(finalPrice);
 
-            // Limpiar formulario para evitar registrar accidentalmente
-            // el mismo servicio otra vez.
+            // Limpiar el formulario para evitar registrar
+            // accidentalmente el mismo servicio otra vez.
 
             visitForm.reset();
 
@@ -1224,7 +1549,7 @@
 
             updatePricePreview();
 
-            // Actualizar información de la tarjeta y del referido.
+            // Actualizar tarjeta y estado del referido.
 
             await refreshLoyaltyCard(currentCustomer.id);
 
@@ -1247,7 +1572,9 @@
     });
 
 
-    // 18. ESCANEAR OTRA CLIENTA
+    // =====================================================
+    // 20. ESCANEAR OTRA CLIENTA
+    // =====================================================
 
     scanAgainButton.addEventListener('click', () => {
 
@@ -1274,20 +1601,31 @@
     });
 
 
-    // 19. CERRAR SESIÓN
+    // =====================================================
+    // 21. CERRAR SESIÓN
+    // =====================================================
 
     logoutButton.addEventListener('click', async () => {
 
         await stopScanner();
 
-        await supabase.auth.signOut();
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+
+            console.error(error);
+
+            loginMessage.textContent =
+                'No se pudo cerrar la sesión: ' + error.message;
+
+            return;
+
+        }
 
         currentCustomer = null;
-
         referralEligible = false;
 
         scannerSection.classList.add('hidden-section');
-
         customerSection.classList.add('hidden-section');
 
         loginSection.classList.remove('hidden-section');
@@ -1297,20 +1635,9 @@
     });
 
 
-    // 20. RECUPERAR SESIÓN EXISTENTE
-
-    async function checkSession() {
-
-        const { data, error } =
-            await supabase.auth.getSession();
-
-        if (!error && data.session) {
-
-            await verifyAdmin();
-
-        }
-
-    }
+    // =====================================================
+    // 22. INICIAR RECUPERACIÓN DE SESIÓN
+    // =====================================================
 
     checkSession();
 
