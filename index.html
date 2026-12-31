@@ -168,24 +168,49 @@
       text-decoration: none;
     }
 
-    /* Club de Beneficios */
+    /* Club de Beneficios: sellos con el logo real */
     .loyalty-stamp {
-      width: 48px;
-      height: 48px;
-      border: 1px solid rgba(230,168,215,.65);
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(230,168,215,.55);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #e6a8d7;
+      overflow: hidden;
       background: rgba(230,168,215,.08);
-      font-size: 18px;
+      box-shadow: inset 0 0 0 3px rgba(230,168,215,.05);
+    }
+
+    .loyalty-stamp img {
+      display: block;
+      width: 76%;
+      height: 76%;
+      object-fit: contain;
+      opacity: .72;
+      filter: grayscale(1) sepia(1) saturate(3) hue-rotate(265deg);
     }
 
     .loyalty-stamp.completed {
-      background: linear-gradient(135deg,#e6a8d7,#f3e5d8);
-      color: #1a1a1a;
-      border-color: #f3e5d8;
+      border-color: #e6a8d7;
+      background: linear-gradient(135deg, #e6a8d7, #f3e5d8);
+      box-shadow: 0 2px 10px rgba(230,168,215,.25);
+    }
+
+    .loyalty-stamp.completed img {
+      opacity: 1;
+      filter: brightness(0) saturate(100%) invert(15%) sepia(12%) saturate(1200%) hue-rotate(270deg) brightness(88%);
+    }
+
+    .loyalty-stamp.gold {
+      border-color: #d6aa48;
+      background: linear-gradient(135deg, #fff0ae, #d6aa48, #fff3c4);
+      box-shadow: 0 0 15px rgba(214,170,72,.45);
+    }
+
+    .loyalty-stamp.gold img {
+      opacity: 1;
+      filter: brightness(0) saturate(100%) invert(52%) sepia(67%) saturate(450%) hue-rotate(5deg) brightness(92%);
     }
   </style>
 </head>
@@ -241,10 +266,7 @@
           <a href="#servicios" class="block px-3 py-2 text-rose-200 hover:text-white">Servicios</a>
           <a href="#galeria" class="block px-3 py-2 text-rose-200 hover:text-white">Galería</a>
           <a href="#promociones" class="block px-3 py-2 text-rose-200 hover:text-white">Promociones</a>
-
-          <!-- NUEVO: Club de Beneficios -->
           <a href="#club-beneficios" class="block px-3 py-2 text-rose-200 hover:text-white">Club de Beneficios</a>
-
           <a href="#contacto" class="block px-3 py-2 text-rose-200 hover:text-white">Contacto</a>
         </div>
       </div>
@@ -252,8 +274,8 @@
   </nav>
 
   <!-- HERO -->
-  <section id="inicio" class="hero-image h-screen flex items-center justify-center text-center relative pt-20">
-    <div class="absolute inset-0 bg-gradient-to-t from-luxury-black via-luxury-black/70 to-metallic-pink/20"></div>
+  <section id="inicio" class="hero-image h-screen flex items-center justify-center text-center relative pt-20 cursor-default">
+    <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-luxury-black via-luxury-black/70 to-metallic-pink/20"></div>
     <div class="z-10 px-4 animate-fade-in">
       <div class="mb-8">
         <span class="logo-shine mx-auto mb-2 h-24 w-24 shadow-xl">
@@ -414,17 +436,46 @@
     </div>
   </section>
 
-  <!-- PROMOCIONES -->
-  <section id="promociones" class="py-16 bg-gradient-to-r from-rose-50 via-white to-champagne">
-    <div class="mx-auto max-w-4xl px-4 text-center">
-      <span class="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-rose-400 shadow-sm" aria-hidden="true">
-        <i class="fas fa-sparkles text-xl"></i>
+
+  <!-- PROMOCIONES | PRÓXIMO LANZAMIENTO -->
+  <section id="promociones" class="relative overflow-hidden bg-luxury-black py-20 text-white">
+    <div class="absolute inset-0 pointer-events-none opacity-20">
+      <div class="absolute -top-24 -right-20 h-72 w-72 rounded-full border border-rose-200"></div>
+      <div class="absolute -bottom-32 -left-20 h-96 w-96 rounded-full border border-champagne"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-4xl px-6 text-center">
+      <p class="mb-5 text-xs uppercase tracking-[.35em] text-rose-200">
+        Nails by Pao presenta
+      </p>
+
+      <div class="logo-shine mx-auto mb-6 h-20 w-20 rounded-full border border-champagne/40">
+        <img src="imgs/logo.png" alt="Logo Nails by Pao" class="h-full w-full rounded-full object-cover">
+      </div>
+
+      <h2 class="font-cormorant mb-3 text-4xl font-semibold text-champagne md:text-6xl">
+        Algo especial está por llegar...
+      </h2>
+
+      <div class="mx-auto my-7 h-px w-24 bg-gradient-to-r from-transparent via-rose-300 to-transparent"></div>
+
+      <p class="font-cormorant mb-3 text-3xl font-semibold text-rose-200 md:text-4xl">
+        Club de Beneficios
+      </p>
+
+      <p class="mx-auto mb-9 max-w-xl leading-relaxed text-gray-300">
+        Tus visitas, tus recompensas, tus beneficios.
+        Muy pronto podrás disfrutar una nueva experiencia pensada para consentirte.
+      </p>
+
+      <span class="inline-flex items-center rounded-full border border-rose-200/40 px-7 py-3 text-xs font-semibold tracking-[.3em] text-champagne">
+        <i class="fas fa-hourglass-half mr-3 text-rose-200"></i>
+        PRÓXIMAMENTE
       </span>
-      <h2 class="title-font mb-4 text-3xl font-bold text-gray-800 md:text-4xl">Promociones</h2>
-      <p class="mx-auto mb-7 max-w-2xl leading-relaxed text-gray-600">Consulta por WhatsApp las promociones vigentes y encuentra una opción especial para tu próxima cita.</p>
-      <a href="https://wa.me/50671343776?text=Hola%2C%20quisiera%20consultar%20las%20promociones%20vigentes." target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-rose-300 px-7 py-3 font-semibold text-gray-900 transition hover:bg-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2">
-        <i class="fab fa-whatsapp mr-2 text-lg" aria-hidden="true"></i>Consultar promociones
-      </a>
+
+      <p class="mt-6 text-sm text-gray-500">
+        Una nueva forma de premiar tu preferencia.
+      </p>
     </div>
   </section>
 
@@ -442,6 +493,7 @@
         </span>
 
         <p class="uppercase tracking-[.25em] text-xs text-rose-200 mb-3">Un detalle especial para ti</p>
+
         <h2 class="font-cormorant text-4xl md:text-5xl font-bold text-champagne mb-5">
           Club de Beneficios
         </h2>
@@ -455,11 +507,13 @@
 
         <!-- Tarjeta visual de sellos -->
         <div class="bg-gradient-to-br from-white to-rose-50 rounded-2xl p-7 md:p-9 shadow-2xl text-gray-800">
+
           <div class="flex items-center justify-between mb-7">
             <div>
               <p class="font-cormorant text-2xl font-bold text-gray-900">Nails by Pao</p>
               <p class="text-xs uppercase tracking-widest text-rose-400">Tarjeta de fidelidad</p>
             </div>
+
             <div class="h-12 w-12 rounded-full bg-rose-100 flex items-center justify-center text-rose-400">
               <i class="fas fa-gem text-xl"></i>
             </div>
@@ -469,13 +523,33 @@
             Completa tus 6 visitas y disfruta de tu recompensa.
           </p>
 
+          <!-- Seis sellos: cinco rosados y uno dorado -->
           <div class="grid grid-cols-3 gap-5 justify-items-center mb-7">
-            <div class="loyalty-stamp completed"><i class="fas fa-heart"></i></div>
-            <div class="loyalty-stamp completed"><i class="fas fa-heart"></i></div>
-            <div class="loyalty-stamp"><i class="far fa-heart"></i></div>
-            <div class="loyalty-stamp"><i class="far fa-heart"></i></div>
-            <div class="loyalty-stamp"><i class="far fa-heart"></i></div>
-            <div class="loyalty-stamp"><i class="far fa-heart"></i></div>
+
+            <div class="loyalty-stamp completed">
+              <img src="imgs/logo.png" alt="Sello 1 Nails by Pao">
+            </div>
+
+            <div class="loyalty-stamp completed">
+              <img src="imgs/logo.png" alt="Sello 2 Nails by Pao">
+            </div>
+
+            <div class="loyalty-stamp completed">
+              <img src="imgs/logo.png" alt="Sello 3 Nails by Pao">
+            </div>
+
+            <div class="loyalty-stamp completed">
+              <img src="imgs/logo.png" alt="Sello 4 Nails by Pao">
+            </div>
+
+            <div class="loyalty-stamp completed">
+              <img src="imgs/logo.png" alt="Sello 5 Nails by Pao">
+            </div>
+
+            <div class="loyalty-stamp gold">
+              <img src="imgs/logo.png" alt="Sello 6 dorado Nails by Pao">
+            </div>
+
           </div>
 
           <div class="border-t border-rose-100 pt-5 text-center">
@@ -500,13 +574,14 @@
           </p>
 
           <div class="space-y-5 mb-9">
+
             <div class="flex items-start">
               <div class="flex-shrink-0 h-10 w-10 rounded-full bg-rose-300/10 text-rose-200 flex items-center justify-center mr-4">
                 <i class="fas fa-stamp"></i>
               </div>
               <div>
                 <h4 class="font-semibold text-champagne">Acumula 6 sellos</h4>
-                <p class="text-sm text-gray-400">Cada visita registrada suma un sello a tu tarjeta.</p>
+                <p class="text-sm text-gray-400">Cada visita de mantenimiento registrada suma un sello a tu tarjeta.</p>
               </div>
             </div>
 
@@ -522,13 +597,14 @@
 
             <div class="flex items-start">
               <div class="flex-shrink-0 h-10 w-10 rounded-full bg-rose-300/10 text-rose-200 flex items-center justify-center mr-4">
-                <i class="fas fa-user-heart"></i>
+                <i class="fas fa-id-card"></i>ss
               </div>
               <div>
                 <h4 class="font-semibold text-champagne">Consulta tus beneficios</h4>
                 <p class="text-sm text-gray-400">Ingresa a tu espacio personal para revisar tus sellos y recompensas.</p>
               </div>
             </div>
+
           </div>
 
           <div class="flex flex-col sm:flex-row gap-4">
@@ -589,7 +665,7 @@
                 <div style="padding:19% 0;"></div>
                 <div style="display:block;height:50px;margin:0 auto 12px;width:50px;">
                   <svg width="50px" height="50px" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="#000000" d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41"/>
+                    <path fill="#000000" d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C554.814,37.852 558.924,37.852 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41"/>
                   </svg>
                 </div>
                 <div style="padding-top:8px;color:#3897f0;font-family:Arial,sans-serif;font-size:14px;">Ver esta publicación en Instagram</div>
@@ -623,6 +699,7 @@
     </div>
   </section>
 
+ 
   <!-- CONTACTO -->
   <section id="contacto" class="py-20 bg-luxury-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -754,10 +831,7 @@
             <li><a href="#servicios" class="text-gray-400 hover:text-rose-300 transition">Servicios</a></li>
             <li><a href="#galeria" class="text-gray-400 hover:text-rose-300 transition">Galería</a></li>
             <li><a href="#promociones" class="text-gray-400 hover:text-rose-300 transition">Promociones</a></li>
-
-            <!-- NUEVO: Enlace al Club -->
             <li><a href="#club-beneficios" class="text-gray-400 hover:text-rose-300 transition">Club de Beneficios</a></li>
-
             <li><a href="#contacto" class="text-gray-400 hover:text-rose-300 transition">Contacto</a></li>
           </ul>
         </div>
@@ -839,15 +913,18 @@
         const targetElement = document.querySelector(targetId);
 
         if (targetElement) {
-          const headerHeight = document.querySelector('nav').offsetHeight;
+          const nav = document.querySelector('nav');
+          const headerHeight = nav ? nav.offsetHeight : 0;
           const top = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
 
           window.scrollTo({ top, behavior: 'smooth' });
 
           if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
             mobileMenu.classList.add('hidden');
-            mobileBtn.setAttribute('aria-expanded', 'false');
-            mobileBtn.setAttribute('aria-label', 'Abrir menú');
+            if (mobileBtn) {
+              mobileBtn.setAttribute('aria-expanded', 'false');
+              mobileBtn.setAttribute('aria-label', 'Abrir menú');
+            }
           }
         }
       });
@@ -869,6 +946,8 @@
     const dateInput = document.getElementById('date');
 
     const setDateMinimum = () => {
+      if (!dateInput) return;
+
       const now = new Date();
       const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
         .toISOString().slice(0, 16);
@@ -905,6 +984,7 @@
     // Navbar efecto
     window.addEventListener('scroll', () => {
       const nav = document.querySelector('nav');
+      if (!nav) return;
 
       if (window.scrollY > 50) {
         nav.classList.add('bg-black', 'bg-opacity-95', 'shadow-md');
@@ -920,7 +1000,7 @@
     const statusEl = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
 
-    if (form) {
+    if (form && statusEl && submitBtn) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
@@ -988,3 +1068,4 @@
   </script>
 </body>
 </html>
+ 
