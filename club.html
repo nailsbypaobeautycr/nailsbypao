@@ -359,6 +359,14 @@ h1,h2,h3,.brand {
                     Iniciar sesión
                 </button>
 
+                <button
+    id="forgotPasswordButton"
+    type="button"
+    class="text-xs text-[#e6a8d7] hover:text-[#f3c2e6] w-full text-right mt-2"
+>
+    ¿Olvidaste tu contraseña?
+</button>
+
             </form>
 
             <div id="authMessage" class="mt-4 text-sm"></div>
@@ -699,17 +707,6 @@ function formatDate(value) {
 }
 
 
-// PREPARAR CODIGO RECIBIDO
-if (referralFromUrl) {
-    referralInput.value = referralFromUrl;
-
-    document.getElementById('referralInputMessage').textContent =
-        'Invitación recibida. El código se aplicará al crear tu cuenta.';
-
-    showAuthMode('register');
-}
-
-
 // CAMBIAR ENTRE LOGIN Y REGISTRO
 window.showAuthMode = function(mode) {
 
@@ -734,12 +731,91 @@ window.showAuthMode = function(mode) {
     document.getElementById('authButton').textContent =
         registering ? 'Crear mi cuenta' : 'Iniciar sesión';
 
+    document.getElementById('forgotPasswordButton')
+    .classList.toggle('hidden-view', registering);    
+
     document.getElementById('password').autocomplete =
         registering ? 'new-password' : 'current-password';
 
     message('authMessage', '');
 };
 
+// PREPARAR CODIGO RECIBIDO
+if (referralFromUrl) {
+
+    referralInput.value = referralFromUrl;
+
+    document.getElementById('referralInputMessage').textContent =
+        'Invitación recibida. El código se aplicará al crear tu cuenta.';
+
+    showAuthMode('register');
+
+}
+
+// RECUPERAR CONTRASEÑA
+document.getElementById('forgotPasswordButton')
+.addEventListener('click', async () => {
+
+    const email = document.getElementById('email').value.trim();
+
+    if (!email) {
+        message(
+            'authMessage',
+            'Primero ingresá tu correo electrónico.',
+            true
+        );
+
+        document.getElementById('email').focus();
+        return;
+    }
+
+    const button =
+        document.getElementById('forgotPasswordButton');
+
+    button.disabled = true;
+
+    message(
+        'authMessage',
+        'Enviando instrucciones de recuperación...'
+    );
+
+    try {
+
+        const resetUrl = new URL(
+            './reset-password.html?return=club',
+            window.location.href
+        ).toString();
+
+        const { error } =
+            await supabase.auth.resetPasswordForEmail(
+                email,
+                {
+                    redirectTo: resetUrl
+                }
+            );
+
+        if (error) throw error;
+
+        message(
+            'authMessage',
+            'Si el correo está registrado, recibirás instrucciones para recuperar tu contraseña. Revisá también el correo no deseado.'
+        );
+
+    } catch (error) {
+
+        message(
+            'authMessage',
+            'No se pudo enviar el correo: ' + error.message,
+            true
+        );
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
 
 // VALIDAR CODIGO EN SUPABASE
 async function validateReferralCode(code) {
@@ -1430,7 +1506,7 @@ window.shareReferralLink = function() {
     const whatsappUrl =
         `https://wa.me/?text=${encodeURIComponent(text)}`;
 
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    window.location.href = whatsappUrl;
 
 };
 
