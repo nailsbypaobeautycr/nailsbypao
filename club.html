@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -16,13 +15,21 @@
     --black: #1a1a1a;
     --pink: #e6a8d7;
     --champagne: #f3e5d8;
+    --panel: #242124;
+    --border: #51434e;
 }
 
 * { box-sizing: border-box; }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background: var(--black);
+    background:
+        radial-gradient(ellipse at top, rgba(230,168,215,.09), transparent 42%),
+        var(--black);
     color: var(--champagne);
     font-family: 'Montserrat', sans-serif;
     min-height: 100vh;
@@ -37,24 +44,48 @@ h1,h2,h3,.brand {
     letter-spacing: 2px;
 }
 
+.site-header {
+    background: rgba(26,26,26,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 4px 14px rgba(230,168,215,.12));
+}
+
+.header-subtitle {
+    color: var(--champagne);
+    opacity: .75;
+    letter-spacing: 4px;
+}
+
 .panel {
-    background: #242124;
+    background: linear-gradient(145deg, #292429, #211e21);
     border: 1px solid #51434e;
-    border-radius: 16px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.18);
 }
 
 .field {
     width: 100%;
-    padding: 13px;
+    padding: 13px 14px;
     background: #171517;
     color: white;
     border: 1px solid #51434e;
     border-radius: 9px;
     outline: none;
+    transition: border-color .2s, box-shadow .2s;
 }
 
 .field:focus {
     border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(230,168,215,.1);
 }
 
 .btn {
@@ -63,6 +94,7 @@ h1,h2,h3,.brand {
     font-weight: 600;
     transition: .2s;
     cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
 }
 
 .btn-primary {
@@ -72,45 +104,153 @@ h1,h2,h3,.brand {
 
 .btn-primary:hover {
     background: #f3c2e6;
+    transform: translateY(-1px);
 }
 
 .btn-secondary {
     border: 1px solid var(--pink);
     color: var(--pink);
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: rgba(230,168,215,.09);
 }
 
 .btn:disabled {
     opacity: .5;
     cursor: not-allowed;
+    transform: none;
 }
 
 .muted { color: #b9adb6; }
 
+
+/
+/* SELLOS DE FIDELIZACIÓN */
+
 .stamp {
-    width: 39px;
-    height: 39px;
+    width: 52px;
+    height: 52px;
+    min-width: 0;
     border-radius: 50%;
-    border: 1px solid #725b6b;
+    border: 1px solid rgba(230,168,215,.45);
+    background: rgba(230,168,215,.04);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 17px;
+    padding: 7px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.stamp img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: .28;
+    filter: grayscale(1);
+    transition: all .35s ease;
 }
 
 .stamp.filled {
-    background: var(--pink);
-    color: #211820;
+    background: rgba(230,168,215,.12);
     border-color: var(--pink);
+    box-shadow: 0 0 12px rgba(230,168,215,.18);
 }
 
-.hidden-view { display: none !important; }
+.stamp.filled img {
+    opacity: 1;
+    filter: grayscale(1) sepia(1) saturate(3)
+            hue-rotate(255deg) brightness(1.05);
+}
+
+.stamp.final-stamp.filled {
+    border-color: #d6ad60;
+    background: rgba(214,173,96,.12);
+    box-shadow: 0 0 12px rgba(214,173,96,.35);
+}
+
+.stamp.final-stamp.filled img {
+    filter: grayscale(1) sepia(1) saturate(4)
+            hue-rotate(5deg) brightness(1.1);
+}
+
+@keyframes stampCelebration {
+    0% { transform: scale(.8); opacity: .5; }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.stamp.final-stamp.celebrate,
+.stamp-message {
+    animation: stampCelebration .65s ease-out;
+}
+
+/* ESTILOS ORIGINALES DEL CLUB: CONSERVADOS */
+
+.hidden-view {
+    display: none !important;
+}
 
 .notice {
-    padding: 12px;
-    border-radius: 9px;
+    padding: 14px;
+    border-radius: 10px;
     background: #332b32;
     border: 1px solid #665061;
     color: var(--champagne);
+}
+
+.referral-highlight {
+    border: 1px solid var(--pink);
+    background: #302530;
+    border-radius: 10px;
+    padding: 13px;
+}
+
+.section-label {
+    color: var(--pink);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.back-link {
+    color: var(--pink);
+    text-decoration: none;
+    transition: .2s;
+}
+
+.back-link:hover {
+    color: #f3c2e6;
+}
+
+.footer-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    opacity: .9;
+}
+
+/* ADAPTACIÓN MÓVIL */
+
+@media (max-width: 420px) {
+    .stamp {
+        width: 42px;
+        height: 42px;
+        padding: 6px;
+    }
+
+    .panel {
+        border-radius: 14px;
+    }
+
+    .logo {
+        width: 90px;
+        height: 90px;
+    }
 }
 
 </style>
@@ -118,12 +258,26 @@ h1,h2,h3,.brand {
 
 <body>
 
-<header class="border-b border-[#51434e]">
+<header class="site-header">
     <div class="max-w-5xl mx-auto px-5 py-6 text-center">
-        <div class="brand text-4xl">Nails by Pao</div>
-        <p class="text-xs tracking-[4px] mt-2 muted">
+
+        <a href="index.html" aria-label="Volver al sitio principal">
+            <img
+                src="imgs/logo.png"
+                alt="Nails by Pao"
+                class="logo"
+            >
+        </a>
+
+        <p class="header-subtitle text-xs mt-3">
             MI CLUB DE BENEFICIOS
         </p>
+
+        <a href="index.html"
+            class="back-link inline-block text-xs mt-4">
+            ← Volver al sitio principal
+        </a>
+
     </div>
 </header>
 
@@ -133,8 +287,9 @@ h1,h2,h3,.brand {
     <section id="authView" class="max-w-md mx-auto">
 
         <div class="text-center mb-8">
+            <p class="section-label mb-3">Nails by Pao</p>
             <h1 class="text-4xl mb-2">Tu espacio personal</h1>
-            <p class="muted text-sm">
+            <p class="muted text-sm leading-6">
                 Consultá tus beneficios y disfrutá de tus recompensas.
             </p>
         </div>
@@ -162,6 +317,28 @@ h1,h2,h3,.brand {
                         placeholder="Tu nombre completo">
                 </div>
 
+                <!-- CODIGO DE REFERIDO -->
+                <div id="referralRegisterField" class="hidden-view">
+
+                    <label class="text-sm block mb-2">
+                        Código de referido
+                        <span class="muted">(opcional)</span>
+                    </label>
+
+                    <input id="registrationReferralCode"
+                        class="field"
+                        type="text"
+                        maxlength="40"
+                        autocomplete="off"
+                        placeholder="Ejemplo: ROBE1749">
+
+                    <p id="referralInputMessage"
+                        class="muted text-xs mt-2">
+                        Si una clienta te invitó, ingresá su código.
+                    </p>
+
+                </div>
+
                 <div>
                     <label class="text-sm block mb-2">Correo electrónico</label>
                     <input id="email" class="field"
@@ -187,7 +364,7 @@ h1,h2,h3,.brand {
             <div id="authMessage" class="mt-4 text-sm"></div>
         </div>
 
-        <p class="text-center muted text-xs mt-6">
+        <p class="text-center muted text-xs mt-6 leading-6">
             Tus datos personales y beneficios son privados.
         </p>
 
@@ -199,7 +376,9 @@ h1,h2,h3,.brand {
 
         <div class="panel p-7 text-center">
 
-            <div class="text-5xl mb-4">✦</div>
+            <div class="text-5xl mb-4 brand">✦</div>
+
+            <p class="section-label mb-2">Nails by Pao</p>
 
             <h1 class="text-3xl mb-3">¡Bienvenida al Club!</h1>
 
@@ -208,9 +387,19 @@ h1,h2,h3,.brand {
                 con tu ficha de clienta de Nails by Pao.
             </p>
 
+            <div id="pendingReferralNotice"
+                class="referral-highlight text-sm text-left my-5 hidden-view">
+                <strong class="text-[#e6a8d7]">
+                    Invitación registrada
+                </strong>
+                <p class="muted mt-1">
+                    Tu código de referido se conservará durante la aprobación.
+                </p>
+            </div>
+
             <div class="notice text-sm text-left my-6">
                 <strong>¿Qué sigue?</strong>
-                <p class="mt-2">
+                <p class="mt-2 leading-6">
                     Enviá tu solicitud. Paola revisará tus datos y aprobará
                     el acceso a tu perfil.
                 </p>
@@ -238,7 +427,7 @@ h1,h2,h3,.brand {
 
         <div class="flex justify-between items-center gap-3">
             <div>
-                <p class="muted text-xs tracking-widest">BIENVENIDA</p>
+                <p class="section-label">BIENVENIDA</p>
                 <h1 id="customerName" class="text-3xl brand"></h1>
             </div>
 
@@ -253,7 +442,7 @@ h1,h2,h3,.brand {
 
             <div class="flex justify-between items-center">
                 <div>
-                    <p class="muted text-xs tracking-widest">
+                    <p class="section-label">
                         MI TARJETA DE FIDELIZACIÓN
                     </p>
                     <h2 class="text-3xl mt-1">Mis sellos</h2>
@@ -266,9 +455,13 @@ h1,h2,h3,.brand {
             </div>
 
             <div id="stampGrid"
-                class="flex justify-between gap-2 mt-7"></div>
+    class="grid grid-cols-6 gap-2 sm:gap-3 justify-items-center mt-7"
+    aria-label="Progreso de seis sellos">
+</div>
 
-            <div class="mt-6 notice text-sm">
+<div id="stampMessage" class="mt-5 hidden"></div>
+
+            <div class="mt-6 notice text-sm leading-6">
                 Al completar seis sellos obtenés un
                 <strong class="text-[#e6a8d7]">50% de descuento</strong>
                 en tu próximo mantenimiento.
@@ -280,6 +473,7 @@ h1,h2,h3,.brand {
         <!-- PERFIL -->
         <div class="panel p-6">
 
+            <p class="section-label mb-1">TU INFORMACIÓN</p>
             <h2 class="text-2xl mb-4">Mi perfil</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
@@ -312,7 +506,7 @@ h1,h2,h3,.brand {
         <!-- REFERIDOS -->
         <div class="panel p-6">
 
-            <p class="muted text-xs tracking-widest">
+            <p class="section-label">
                 INVITÁ Y COMPARTÍ
             </p>
 
@@ -330,8 +524,15 @@ h1,h2,h3,.brand {
                 </button>
             </div>
 
-            <p class="muted text-xs mt-3">
-                Compartí tu código con una nueva clienta.
+            <button onclick="shareReferralLink()"
+                class="btn btn-primary w-full mt-3">
+                <span class="mr-2">↗</span>
+                Compartir invitación por WhatsApp
+            </button>
+
+            <p class="muted text-xs mt-3 leading-6">
+                Invitá a una nueva clienta. Al registrarse mediante tu enlace,
+                recibirá un 10% de descuento en su primera visita.
             </p>
 
             <div class="border-t border-[#51434e] mt-6 pt-5">
@@ -361,7 +562,9 @@ h1,h2,h3,.brand {
         <!-- RECOMPENSAS -->
         <div class="panel p-6">
 
+            <p class="section-label mb-1">TUS BENEFICIOS</p>
             <h2 class="text-2xl mb-4">Mis recompensas</h2>
+
             <div id="rewardList" class="space-y-3">
                 <p class="muted text-sm">Cargando recompensas...</p>
             </div>
@@ -372,7 +575,9 @@ h1,h2,h3,.brand {
         <!-- CITAS -->
         <div class="panel p-6">
 
+            <p class="section-label mb-1">TU HISTORIAL</p>
             <h2 class="text-2xl mb-4">Mis citas y visitas</h2>
+
             <div id="appointmentList" class="space-y-3">
                 <p class="muted text-sm">Cargando historial...</p>
             </div>
@@ -387,10 +592,27 @@ h1,h2,h3,.brand {
 </main>
 
 <footer class="text-center border-t border-[#51434e] mt-10 py-7">
-    <p class="brand text-xl">Nails by Pao</p>
-    <p class="muted text-xs mt-2">© 2026 · Club de Beneficios</p>
-</footer>
 
+    <a href="index.html" aria-label="Volver a Nails by Pao">
+        <img
+            src="imgs/logo.png"
+            alt="Nails by Pao"
+            class="footer-logo"
+        >
+    </a>
+
+    <p class="brand text-xl">Nails by Pao</p>
+
+    <p class="muted text-xs mt-2">
+        © 2026 · Club de Beneficios
+    </p>
+
+    <a href="index.html"
+        class="back-link inline-block text-xs mt-4">
+        Visitar sitio principal
+    </a>
+
+</footer>
 
 
 <script type="module">
@@ -403,6 +625,9 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
 'sb_publishable_W6lbZmRQ3xlRu8Deeh-vaQ_dkXwkhZP';
+
+const CLUB_URL =
+'https://nailsbypao.vercel.app/club.html';
 
 const supabase = createClient(
     SUPABASE_URL,
@@ -419,6 +644,24 @@ const authView = document.getElementById('authView');
 const pendingView = document.getElementById('pendingView');
 const clubView = document.getElementById('clubView');
 
+const referralInput =
+    document.getElementById('registrationReferralCode');
+
+
+// CODIGO RECIBIDO EN EL ENLACE
+const urlParams = new URLSearchParams(window.location.search);
+
+const referralFromUrl =
+    normalizeReferralCode(urlParams.get('ref'));
+
+function normalizeReferralCode(value) {
+    return String(value || '')
+        .trim()
+        .toUpperCase();
+}
+
+
+// MOSTRAR VISTAS
 function showView(view) {
     authView.classList.add('hidden-view');
     pendingView.classList.add('hidden-view');
@@ -426,11 +669,13 @@ function showView(view) {
     view.classList.remove('hidden-view');
 }
 
+
 function message(id, text, error = false) {
     const el = document.getElementById(id);
     el.textContent = text;
     el.style.color = error ? '#ff9999' : '#e6a8d7';
 }
+
 
 function escapeHTML(value) {
     return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -441,6 +686,7 @@ function escapeHTML(value) {
         "'": '&#39;'
     })[char]);
 }
+
 
 function formatDate(value) {
     if (!value) return 'No registrada';
@@ -453,6 +699,17 @@ function formatDate(value) {
 }
 
 
+// PREPARAR CODIGO RECIBIDO
+if (referralFromUrl) {
+    referralInput.value = referralFromUrl;
+
+    document.getElementById('referralInputMessage').textContent =
+        'Invitación recibida. El código se aplicará al crear tu cuenta.';
+
+    showAuthMode('register');
+}
+
+
 // CAMBIAR ENTRE LOGIN Y REGISTRO
 window.showAuthMode = function(mode) {
 
@@ -461,6 +718,9 @@ window.showAuthMode = function(mode) {
     const registering = mode === 'register';
 
     document.getElementById('nameField')
+        .classList.toggle('hidden-view', !registering);
+
+    document.getElementById('referralRegisterField')
         .classList.toggle('hidden-view', !registering);
 
     document.getElementById('loginTab').className =
@@ -481,7 +741,23 @@ window.showAuthMode = function(mode) {
 };
 
 
-// REGISTRO E INICIO DE SESIÓN
+// VALIDAR CODIGO EN SUPABASE
+async function validateReferralCode(code) {
+
+    if (!code) return true;
+
+    const { data, error } = await supabase.rpc(
+        'validate_referral_code',
+        { p_code: code }
+    );
+
+    if (error) throw error;
+
+    return data === true;
+}
+
+
+// REGISTRO E INICIO DE SESION
 document.getElementById('authForm')
 .addEventListener('submit', async (event) => {
 
@@ -504,15 +780,37 @@ document.getElementById('authForm')
                 throw new Error('Ingresá tu nombre completo.');
             }
 
+            const referralCode =
+                normalizeReferralCode(referralInput.value);
+
+            // Validar antes de crear la cuenta.
+            if (referralCode) {
+
+                message('authMessage', 'Verificando código de invitación...');
+
+                const valid = await validateReferralCode(referralCode);
+
+                if (!valid) {
+                    throw new Error(
+                        'El código de referido no existe o no está activo. Revisalo.'
+                    );
+                }
+
+            }
+
+            const redirectUrl = referralCode
+                ? `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(referralCode)}`
+                : `${window.location.origin}${window.location.pathname}`;
+
             const { data, error } = await supabase.auth.signUp({
                 email,
                 password,
                 options: {
                     data: {
-                        full_name: fullName
+                        full_name: fullName,
+                        referral_code: referralCode || null
                     },
-                    emailRedirectTo: window.location.origin +
-                        window.location.pathname
+                    emailRedirectTo: redirectUrl
                 }
             });
 
@@ -555,7 +853,17 @@ document.getElementById('authForm')
 });
 
 
-// COMPROBAR SESIÓN
+// RECUPERAR CODIGO DEL USUARIO
+function getUserReferralCode(user = currentUser) {
+
+    const metadataCode =
+        user?.user_metadata?.referral_code;
+
+    return normalizeReferralCode(metadataCode);
+}
+
+
+// COMPROBAR SESION
 async function handleSession() {
 
     const { data, error } = await supabase.auth.getUser();
@@ -594,14 +902,14 @@ async function loadCustomerProfile() {
 }
 
 
-// SOLICITUD DE VINCULACIÓN
+// SOLICITUD DE VINCULACION
 async function loadAccountRequest() {
 
     showView(pendingView);
 
     const { data, error } = await supabase
         .from('customer_account_requests')
-        .select('id,status,created_at')
+        .select('id,status,created_at,referral_code')
         .eq('user_id', currentUser.id)
         .order('created_at', { ascending: false })
         .limit(1);
@@ -615,28 +923,56 @@ async function loadAccountRequest() {
     if (!request) {
         button.disabled = false;
         button.textContent = 'Solicitar vinculación';
+
         message('requestMessage', 'Todavía no has enviado una solicitud.');
+
+        if (getUserReferralCode()) {
+            document.getElementById('pendingReferralNotice')
+                .classList.remove('hidden-view');
+        }
+
         return;
     }
 
+    if (request.referral_code) {
+        document.getElementById('pendingReferralNotice')
+            .classList.remove('hidden-view');
+    }
+
     if (request.status === 'pending') {
+
         button.disabled = true;
         button.textContent = 'Solicitud enviada';
-        message('requestMessage', 'Tu solicitud está pendiente de revisión.');
+
+        message(
+            'requestMessage',
+            'Tu solicitud está pendiente de revisión.'
+        );
 
     } else if (request.status === 'approved') {
 
         button.disabled = true;
         button.textContent = 'Solicitud aprobada';
-        message('requestMessage', 'Tu solicitud fue aprobada. Actualizando perfil...');
+
+        message(
+            'requestMessage',
+            'Tu solicitud fue aprobada. Actualizando perfil...'
+        );
+
         await loadCustomerProfile();
 
     } else {
 
         button.disabled = false;
         button.textContent = 'Enviar nueva solicitud';
-        message('requestMessage', 'Tu solicitud anterior no está pendiente.');
+
+        message(
+            'requestMessage',
+            'Tu solicitud anterior no está pendiente.'
+        );
+
     }
+
 }
 
 
@@ -659,27 +995,52 @@ document.getElementById('requestButton')
             throw new Error('Tu sesión expiró. Iniciá sesión nuevamente.');
         }
 
+        currentUser = userData.user;
+
         const { data: existing, error: checkError } =
             await supabase
                 .from('customer_account_requests')
                 .select('id,status')
-                .eq('user_id', userData.user.id)
+                .eq('user_id', currentUser.id)
                 .eq('status', 'pending')
                 .limit(1);
 
         if (checkError) throw checkError;
 
         if (existing?.length) {
-            message('requestMessage', 'Ya tenés una solicitud pendiente.');
+
+            message(
+                'requestMessage',
+                'Ya tenés una solicitud pendiente.'
+            );
+
             button.textContent = 'Solicitud enviada';
             return;
+
+        }
+
+        // Recuperar el código guardado al crear la cuenta.
+        const referralCode = getUserReferralCode();
+
+        // Volver a validar antes de guardar.
+        if (referralCode) {
+
+            const valid = await validateReferralCode(referralCode);
+
+            if (!valid) {
+                throw new Error(
+                    'El código de referido ya no está activo. Contactá a Paola.'
+                );
+            }
+
         }
 
         const { error } = await supabase
             .from('customer_account_requests')
             .insert({
-                user_id: userData.user.id,
-                status: 'pending'
+                user_id: currentUser.id,
+                status: 'pending',
+                referral_code: referralCode || null
             });
 
         if (error) throw error;
@@ -690,6 +1051,11 @@ document.getElementById('requestButton')
         );
 
         button.textContent = 'Solicitud enviada';
+
+        if (referralCode) {
+            document.getElementById('pendingReferralNotice')
+                .classList.remove('hidden-view');
+        }
 
     } catch (error) {
 
@@ -727,10 +1093,8 @@ async function loadClubData() {
     document.getElementById('referralCode').textContent =
         customer.referral_code || 'No disponible';
 
-    // Cada sección se carga independientemente.
-    // Un fallo no bloquea las otras secciones.
-
     await Promise.all([
+
         loadSection(
             loadLoyalty,
             () => {
@@ -763,6 +1127,7 @@ async function loadClubData() {
                     '<p class="muted text-sm">No se pudo cargar el historial.</p>';
             }
         )
+
     ]);
 
 }
@@ -773,7 +1138,6 @@ async function loadSection(loader, onError) {
 
     try {
         await loader();
-
     } catch (error) {
         console.error('Error al cargar sección:', error);
         onError();
@@ -782,8 +1146,8 @@ async function loadSection(loader, onError) {
 }
 
 
+
 // TARJETA DE FIDELIZACIÓN
-// AHORA UTILIZA LA FUNCIÓN RPC DE SUPABASE
 async function loadLoyalty() {
 
     const { data, error } =
@@ -799,18 +1163,80 @@ async function loadLoyalty() {
     document.getElementById('stampCount').textContent =
         `${count} / 6`;
 
+    // Dibujar los seis sellos utilizando el logo oficial
     document.getElementById('stampGrid').innerHTML =
-        Array.from({ length: 6 }, (_, index) => `
-            <div class="stamp ${index < count ? 'filled' : ''}">
-                ${index < count ? '✦' : ''}
+        Array.from({ length: 6 }, (_, index) => {
+
+            const completed = index < count;
+            const finalStamp = index === 5;
+
+            return `
+                <div
+                    class="stamp
+                    ${completed ? 'filled' : ''}
+                    ${finalStamp ? 'final-stamp' : ''}
+                    ${finalStamp && count === 6 ? 'celebrate' : ''}"
+                    title="Sello ${index + 1}${completed ? ': completado' : ': pendiente'}"
+                    aria-label="Sello ${index + 1}${completed ? ' completado' : ' pendiente'}">
+
+                    <img
+                        src="imgs/logo.png"
+                        alt=""
+                        draggable="false">
+                </div>
+            `;
+
+        }).join('');
+
+    // Mensaje especial al completar la tarjeta
+    const message = document.getElementById('stampMessage');
+
+    if (count === 6) {
+
+        message.className =
+            'stamp-message mt-5 notice text-center leading-6';
+
+        message.innerHTML = `
+            <div class="text-2xl mb-2"
+                 style="color:#d6ad60;">
+                <i class="fas fa-crown"></i>
             </div>
-        `).join('');
+
+            <p class="font-semibold text-lg"
+               style="color:#d6ad60;">
+                ¡Felicidades!
+            </p>
+
+            <p class="mt-2">
+                ¡Has completado tu tarjeta de fidelización!
+            </p>
+
+            <p class="mt-2">
+                Ya desbloqueaste tu
+                <strong style="color:#d6ad60;">
+                    50% de descuento
+                </strong>
+                en tu próximo mantenimiento.
+            </p>
+
+            <p class="muted text-xs mt-3">
+                Tu recompensa estará disponible durante
+                los próximos tres meses.
+            </p>
+        `;
+
+    } else {
+
+        message.className = 'hidden';
+        message.innerHTML = '';
+
+    }
 
 }
 
 
+
 // RECOMPENSAS
-// AHORA UTILIZA LA FUNCIÓN RPC DE SUPABASE
 async function loadRewards() {
 
     const container = document.getElementById('rewardList');
@@ -856,7 +1282,7 @@ async function loadRewards() {
 }
 
 
-// REFERIDOS: SOLO RESUMEN, NUNCA DATOS PERSONALES
+// REFERIDOS
 async function loadReferrals() {
 
     const container = document.getElementById('referralList');
@@ -913,7 +1339,6 @@ async function loadReferrals() {
 
 
 // CITAS E HISTORIAL
-// AHORA UTILIZA LA FUNCIÓN RPC DE SUPABASE
 async function loadAppointments() {
 
     const container = document.getElementById('appointmentList');
@@ -958,7 +1383,7 @@ async function loadAppointments() {
 }
 
 
-// COPIAR CÓDIGO
+// COPIAR CODIGO
 window.copyReferralCode = async function() {
 
     const code = customer?.referral_code;
@@ -982,7 +1407,35 @@ window.copyReferralCode = async function() {
 };
 
 
-// CERRAR SESIÓN
+// COMPARTIR ENLACE PERSONALIZADO
+window.shareReferralLink = function() {
+
+    const code = customer?.referral_code;
+
+    if (!code) {
+        document.getElementById('globalMessage').textContent =
+            'No hay un código de referido disponible.';
+        return;
+    }
+
+    const link =
+        `${CLUB_URL}?ref=${encodeURIComponent(code)}`;
+
+    const text =
+        `¡Hola! Te invito a Nails by Pao 💅✨\n\n` +
+        `Registrate en nuestro Club de Beneficios mediante este enlace ` +
+        `y recibí un 10% de descuento en tu primera visita.\n\n` +
+        `${link}`;
+
+    const whatsappUrl =
+        `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+};
+
+
+// CERRAR SESION
 window.logout = async function() {
 
     await supabase.auth.signOut();
@@ -995,7 +1448,7 @@ window.logout = async function() {
 };
 
 
-// ESCUCHAR CAMBIOS DE SESIÓN
+// ESCUCHAR CAMBIOS DE SESION
 supabase.auth.onAuthStateChange((event, session) => {
 
     if (event === 'SIGNED_OUT') {
@@ -1007,7 +1460,7 @@ supabase.auth.onAuthStateChange((event, session) => {
 });
 
 
-// INICIO AUTOMÁTICO
+// INICIO AUTOMATICO
 try {
 
     const { data, error } = await supabase.auth.getSession();
